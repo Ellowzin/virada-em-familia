@@ -1,0 +1,27 @@
+# Virada em Família 🎆
+
+Jogo de Ano Novo para jogar em família, direto no navegador e de graça. A TV ou o computador mostra o QR Code, e cada celular vira um controle.
+
+## Como jogar
+
+1. Abra o site na TV ou no computador e escolha **Abrir na TV ou no computador**.
+2. Cada pessoa lê o QR Code com a câmera, escreve o nome e entra.
+3. Escolha **Cada um por si** ou **Em equipes**, a duração e os jogos. Toque em **Começar**.
+
+Sem TV? Escolha **Jogar só com celulares**: um celular comanda e joga junto. Também dá para **Jogar sozinho**.
+
+## Os jogos
+
+Quiz da Virada, Estoura a Champanhe, Que emoji é esse?, Relógio da Virada, Verdade ou Mentira, A Cara de Quem?, Mímica e Perguntas da Família (criadas por vocês).
+
+Nos times, conta a média de pontos das pessoas, então times de tamanhos diferentes disputam de igual para igual. O **Ranking da festa** soma todas as partidas e fica guardado no aparelho que comanda o jogo.
+
+Para ver a contagem da meia-noite antes da hora, abra o site com `?virada=30` no fim do endereço: a virada acontece em 30 segundos.
+
+## Como funciona
+
+É um site estático, sem etapa de build. As regras rodam no aparelho principal (`js/engine.js`), e os aparelhos conversam por servidores MQTT públicos e gratuitos (`js/net.js`), usados ao mesmo tempo para um cobrir a queda do outro. As mensagens vão criptografadas com uma chave gerada a partir do código da sala. As perguntas ficam em `js/content.js`, e as músicas e os sons são gerados pelo navegador em `js/audio.js`.
+
+## Créditos
+
+[MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) e as fontes Shrikhand e Figtree (SIL Open Font License).
