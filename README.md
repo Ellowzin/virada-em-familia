@@ -12,11 +12,17 @@ Sem TV? Escolha **Jogar só com celulares**: um celular comanda e joga junto. Ta
 
 ## Os jogos
 
-Quiz da Virada, Estoura a Champanhe, Que emoji é esse?, Relógio da Virada, Verdade ou Mentira, A Cara de Quem?, Desenhe e Adivinhe, Mímica e Perguntas da Família (criadas por vocês).
+Quiz da Virada, Estoura a Champanhe, Que emoji é esse?, Relógio da Virada, Verdade ou Mentira, A Cara de Quem?, Desenhe e Adivinhe, Mímica, Cantarola, Duelo, Retrospectiva 2026, Quem é na foto? e Perguntas da Família (criadas por vocês). A partida rápida sorteia 5 jogos, a normal sorteia 8 e a longa joga todos.
+
+Na Mímica e no Cantarola, dá para responder em voz alta (quem está na vez toca no nome de quem acertou) ou escrever no celular (a resposta certa conta sozinha). O jogo não usa o microfone.
+
+**Quem é na foto?** entra quando há 3 pessoas na sala e 2 fotos antigas enviadas pelo celular.
 
 Nos times, conta a média de pontos das pessoas, então times de tamanhos diferentes disputam de igual para igual. O **Ranking da festa** soma todas as partidas e fica guardado no aparelho que comanda o jogo.
 
-Quem marcar **Sou criança** recebe perguntas mais fáceis no próprio celular. Durante o jogo, todos podem mandar reações para a tela. A cada dois jogos, a **roleta de desafios** sorteia alguém, que escolhe no celular entre dançar, outra prenda ou um shot (com ou sem álcool). O shot pode ser desligado na sala e nunca aparece para quem marcou "Sou criança". Três acertos seguidos dão bônus, e o último jogo vale o dobro. No final, saem os prêmios da noite e uma imagem para compartilhar.
+Quem marcar **Sou criança** recebe perguntas mais fáceis no próprio celular. Quem comanda o jogo também pode marcar, tocando no nome da pessoa na sala. Durante o jogo, todos podem mandar reações para a tela. A cada dois jogos, a **roleta de desafios** sorteia alguém, que escolhe no celular entre dançar, outra prenda ou um shot (com ou sem álcool). O shot pode ser desligado na sala e nunca aparece para quem marcou "Sou criança". Três acertos seguidos dão bônus, e o último jogo vale o dobro. No final, saem os prêmios da noite e uma imagem para compartilhar.
+
+O **Mural da festa** mostra na TV as fotos enviadas pelos celulares e abre sozinho quando a sala fica parada entre as partidas. As fotos ficam só no aparelho principal, por até um dia.
 
 Na **Cápsula do tempo**, cada pessoa escreve uma lembrança do ano que passou. As lembranças ficam guardadas só no aparelho que comanda o jogo e aparecem na tela depois da meia-noite.
 

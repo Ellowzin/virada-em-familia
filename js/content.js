@@ -272,6 +272,57 @@ maioria: [
 "Quem compra presente na última hora?","Quem faria amizade com um E.T.?",
 "Quem ganharia uma competição de comer rabanada?","Quem já está pensando no almoço de amanhã?","Quem fala com as plantas?","Quem dorme em qualquer lugar?","Quem demora mais para se arrumar?","Quem ri nas horas erradas?","Quem tem mais histórias engraçadas de viagem?","Quem esquece o aniversário dos outros?","Quem sempre acha que está certo?","Quem seria um bom presidente do condomínio?","Quem daria o melhor abraço da virada?","Quem aprende coreografia mais rápido?","Quem fica sem bateria sempre que alguém precisa ligar?","Quem levaria mala grande para passar um dia fora?","Quem assistiria à mesma novela três vezes?","Quem negociaria desconto até na farmácia?","Quem manda figurinha para tudo?","Quem vai pedir o carregador emprestado hoje?","Quem teria coragem de pular de paraquedas?","Quem começa a cantar antes de saber a letra?"
 ],
+retro: [
+["Quem ganhou a Copa do Mundo de 2026?","Espanha","Argentina","Inglaterra","França"],
+["Qual seleção eliminou o Brasil na Copa de 2026?","Noruega","Marrocos","Croácia","Japão"],
+["Quantas seleções jogaram a Copa de 2026?","48","32","40","64"],
+["Quais países receberam a Copa de 2026?","Estados Unidos, México e Canadá","Espanha, Portugal e Marrocos","Brasil, Argentina e Uruguai","Só os Estados Unidos"],
+["Quem foi o artilheiro da Copa de 2026?","Kylian Mbappé","Erling Haaland","Jude Bellingham","Lionel Messi"],
+["Quem fez o gol do título da Espanha na Copa?","Ferran Torres","Lamine Yamal","Pedri","Rodri"],
+["Maple foi o mascote canadense da Copa. Que animal ele era?","Alce","Castor","Urso","Lobo"],
+["Qual grupo de K-pop cantou no intervalo da final da Copa?","BTS","Blackpink","Twice","Stray Kids"],
+["Quem foi o campeão brasileiro de futebol de 2026?","Flamengo","Palmeiras","Cruzeiro","Fluminense"],
+["Quem ganhou a Libertadores de 2026?","Palmeiras","Flamengo","Estudiantes","Boca Juniors"],
+["Quem o Palmeiras venceu na final da Copa do Brasil de 2026?","Grêmio","Vasco","Corinthians","Atlético Mineiro"],
+["Em que esporte o Brasil ganhou a primeira medalha em Jogos de Inverno?","Esqui alpino","Patinação","Snowboard","Bobsled"],
+["Quem deu ao Brasil o primeiro ouro em Jogos de Inverno?","Lucas Pinheiro Braathen","Nicole Silveira","Isabel Clark","Edson Bindilatti"],
+["Em que país foram os Jogos de Inverno de 2026?","Itália","Suíça","Noruega","Canadá"],
+["Rebeca Andrade foi tricampeã mundial em qual aparelho?","Salto","Trave","Solo","Barras assimétricas"],
+["Hugo Calderano venceu o WTT Finals. Qual é o esporte dele?","Tênis de mesa","Badminton","Judô","Esgrima"],
+["Quem foi o campeão da Fórmula 1 em 2026?","Kimi Antonelli","Max Verstappen","Lando Norris","Gabriel Bortoleto"],
+["Quem venceu o BBB 26?","Ana Paula Renault","Milena","Juliano","Juliette"],
+["Quem fez o show gratuito na praia de Copacabana em maio?","Shakira","Lady Gaga","Madonna","Beyoncé"],
+["Qual escola ganhou o Carnaval do Rio em 2026?","Viradouro","Beija-Flor","Mangueira","Portela"],
+["Quem a Viradouro homenageou no desfile campeão?","Mestre Ciça","Zeca Pagodinho","Alcione","Martinho da Vila"],
+["Qual escola ganhou o Carnaval de São Paulo em 2026?","Mocidade Alegre","Vai-Vai","Gaviões da Fiel","Rosas de Ouro"],
+["Qual prêmio de melhor ator Wagner Moura ganhou em janeiro?","Globo de Ouro","Oscar","Emmy","Urso de Prata"],
+["Qual filme brasileiro concorreu a quatro Oscars em 2026?","O Agente Secreto","Ainda Estou Aqui","Bacurau","Central do Brasil"],
+["Qual filme ganhou o Oscar principal em 2026?","Uma Batalha Após a Outra","Pecadores","Hamnet","O Agente Secreto"],
+["Qual animação ganhou o Oscar em 2026?","Guerreiras do K-Pop","Zootopia 2","Elio","Divertida Mente 2"],
+["Qual filme de 2026 teve a maior bilheteria no mundo?","Homem-Aranha: Um Novo Dia","Toy Story 5","Super Mario Galaxy","O Diabo Veste Prada 2"],
+["Qual prêmio Anitta ganhou pela primeira vez em 2026?","Grammy Latino","Oscar","Emmy","Globo de Ouro"],
+["Quem foi o artista mais ouvido no Spotify do Brasil em 2026?","MC Ryan SP","Henrique & Juliano","Anitta","Marília Mendonça"],
+["Qual missão levou astronautas até perto da Lua em abril?","Artemis II","Apollo 18","Starliner","Voyager 3"],
+["Quantos astronautas viajaram na Artemis II?","4","2","3","7"],
+["Qual foi a palavra do ano de 2026 do dicionário Oxford?","Slopaganda","Rage bait","Brain rot","Selfie"]
+],
+kretro: [
+["Qual país ganhou a Copa do Mundo de 2026?","Espanha","Argentina","Brasil","Japão"],
+["Quantos países juntos receberam a Copa de 2026?","3","1","2","10"],
+["Que animal era o Maple, mascote da Copa?","Alce","Gato","Pinguim","Coelho"],
+["Que animal era o Clutch, mascote da Copa?","Águia","Tubarão","Sapo","Cavalo"],
+["Que animal era o Zayu, mascote da Copa?","Onça-pintada","Zebra","Macaco","Urso"],
+["Qual herói teve o filme mais visto do mundo em 2026?","Homem-Aranha","Batman","Hulk","Super-Homem"],
+["Para perto de onde os astronautas viajaram em abril?","Lua","Sol","Marte","Júpiter"],
+["Toy Story 5 saiu em 2026. Qual é o nome do caubói?","Woody","Buzz","Rex","Olaf"],
+["Super Mario voltou ao cinema em 2026. Quem é o irmão dele?","Luigi","Wario","Toad","Bowser"],
+["Em que esporte a Rebeca Andrade é campeã?","Ginástica","Natação","Futebol","Skate"],
+["Em que esporte a Rayssa Leal é craque?","Skate","Vôlei","Tênis","Judô"],
+["Que cor tinha a primeira medalha do Brasil nos Jogos de Inverno?","Ouro","Prata","Bronze","Azul"],
+["Em que ano a gente vai entrar na virada?","2027","2026","2025","2030"]
+],
+cantarola: ["Parabéns pra Você","Noite Feliz","Garota de Ipanema","Asa Branca","Aquarela","Evidências","Cidade Maravilhosa","Mas Que Nada","País Tropical","Ai Se Eu Te Pego","Mamãe Eu Quero","Aquarela do Brasil","Trem das Onze","O Leãozinho","Eva","Tempo Perdido","Pais e Filhos","Que País É Este","Xote das Meninas","Anunciação","Eu Sei Que Vou Te Amar","Fio de Cabelo","Boate Azul","Pense em Mim","É o Amor","Festa","Arerê","Baianidade Nagô","Balada Boa","Show das Poderosas","Vai Malandra","Envolver","Macarena","Despacito","Thriller","Billie Jean","Imagine","Hey Jude","Yesterday","We Will Rock You","We Are the Champions","Bohemian Rhapsody","Dancing Queen","YMCA","La Bamba","Jingle Bells","Marcha Nupcial","Hino do Flamengo","Hino do Corinthians","Tema da Vitória","Tema de Star Wars","Pantera Cor-de-Rosa","Missão Impossível","Adeus Ano Velho","Peguei um Ita no Norte","Chora Me Liga","Infiel","Deixa a Vida Me Levar","Não Deixe o Samba Morrer","Do Seu Lado","Descobridor dos Sete Mares","Não Quero Dinheiro","Banho de Lua","Como É Grande o Meu Amor por Você","Emoções","Sozinho"],
+kcantarola: ["Parabéns pra Você","Atirei o Pau no Gato","Ciranda Cirandinha","A Dona Aranha","Borboletinha","O Sapo Não Lava o Pé","Brilha Brilha Estrelinha","Baby Shark","Galinha Pintadinha","Alecrim Dourado","Marcha Soldado","Pintinho Amarelinho","Noite Feliz","Jingle Bells","Let It Go","Escravos de Jó","Se Essa Rua Fosse Minha","O Cravo e a Rosa","Cai Cai Balão","Boi da Cara Preta","Peixe Vivo","Fui no Tororó"],
 mimica: ["Estourar champanhe","Pular sete ondas","Soltar fogos","Contagem regressiva","Tirar selfie em grupo","Comer uva","Cachorro com medo de fogos","Tio do pavê","Churrasqueiro","Dormir no sofá","Abrir presente","Desembaraçar pisca-pisca","Papai Noel","Pinguim","Galinha","Macaco","Elefante","Canguru","Capivara","Caranguejo","Goleiro","Surfista","Nadador","Boxeador","Skatista","Bailarina","Maestro","Garçom","Dentista","Cabeleireiro","Motorista de ônibus","Astronauta","Pescador","Bombeiro","Mágico","Robô","Zumbi","Super-herói","Vampiro","Estátua","Lavar louça","Passar roupa","Trocar pneu","Escovar os dentes","Fritar ovo","Fazer pizza","Tocar violão","Tocar bateria","Dançar samba","Dançar forró","Andar de bicicleta","Montanha-russa","Jogar videogame","Levar susto","Pisar no chiclete","Procurar o controle remoto","Celular sem bateria","Banho gelado","Espirro","Mosquito à noite",
 "Pescar um peixe enorme","Empinar pipa","Pular corda","Jogar boliche","Tirar leite da vaca","Dirigir caminhão","Matar barata","Passar perfume","Calçar sapato apertado","Comer macarrão","Chupar limão","Tomar injeção","Andar na chuva","Guarda-chuva virando no vento","Atravessar a rua","Ninar bebê","Trocar fralda","Fazer ginástica","Levantar peso","Yoga","Jogar pingue-pongue","Cobrar pênalti","Juiz de futebol","Torcedor nervoso","Goleiro frangueiro","Cavaleiro","Rei no trono","Bruxa na vassoura","Lobisomem","Múmia","Sapo","Cobra","Pavão","Urso","Preguiça","Gorila","Tartaruga","Canto do galo","Mosca na sopa","Dinossauro","Fila do banco","Elevador lotado","Ônibus cheio","Procurar os óculos","Assistir a filme de terror","Chorar com novela","Cortar cebola","Virar panqueca","Abrir pote difícil","Pintar a parede"]
 };
@@ -284,12 +335,19 @@ const GAMES = {
  vf:{cor:["#b3261e","#560f0b"],deco:"✅❌🤥",name:"Verdade ou Mentira",icon:"🤥",how:"A frase é verdade ou é mentira?",dur:15000},
  maioria:{cor:["#00629b","#00304d"],deco:"👀🗳️😂",name:"A Cara de Quem?",icon:"👀",how:"Vote em quem combina com a frase. Ganha ponto quem votar com a maioria.",dur:25000},
 desenho:{cor:["#c2185b","#5c0a2b"],deco:"🎨✏️🖍️",name:"Desenhe e Adivinhe",icon:"🎨",how:"Uma pessoa desenha no celular e o resto escreve o palpite. Não vale falar a resposta!",dur:80000},
- mimica:{cor:["#ad3b00","#4f1a00"],deco:"🎭🤸🙊",name:"Mímica",icon:"🎭",how:"Uma pessoa faz a mímica e o resto adivinha em voz alta. Sem falar!",dur:90000}
+ mimica:{cor:["#ad3b00","#4f1a00"],deco:"🎭🤸🙊",name:"Mímica",icon:"🎭",how:"Uma pessoa faz a mímica, sem falar. O resto diz em voz alta ou escreve no celular.",dur:90000},
+ foto:{cor:["#8d5524","#3b210b"],deco:"📷👶🎞️",name:"Quem é na foto?",icon:"👶",how:"Uma foto antiga aparece embaçada e vai ficando nítida. De quem é?",dur:25000},
+ cantarola:{cor:["#6a1b9a","#2c0745"],deco:"🎶🎤🎵",name:"Cantarola",icon:"🎶",how:"Uma pessoa cantarola a música sem cantar a letra. O resto diz ou escreve o nome dela.",dur:90000},
+ retro:{cor:["#00695c","#00302a"],deco:"📅🏆🗞️",name:"Retrospectiva 2026",icon:"📅",how:"O que aconteceu no ano que está acabando?",dur:20000},
+ duelo:{cor:["#b71c1c","#1a1a4d"],deco:"⚔️🔥🥊",name:"Duelo",icon:"⚔️",how:"Duas pessoas se enfrentam no celular. O resto aposta em quem vence.",dur:20000}
 };
 const PRENDAS=["Imite alguém da família até adivinharem quem é","Cante o refrão de uma música","Faça uma declaração de amor para a ceia","Conte uma piada","Fale como locutor de rodeio por 15 segundos","Fique de estátua por 15 segundos, sem rir","Mande um beijo para cada pessoa da sala","Imite um animal até alguém acertar","Faça um brinde com rima","Elogie a pessoa à sua direita","Desfile como em uma passarela","Diga três vezes, bem rápido: três pratos de trigo para três tigres tristes","Fale como robô até a próxima rodada","Cante Parabéns como cantor de ópera","Narre a festa como se fosse um jogo de futebol","Faça a sua melhor cara de novela"];
-const ORDER=["quiz","brinde","emoji","relogio","desenho","familia","vf","maioria","mimica"];
+const ORDER=["quiz","brinde","foto","emoji","duelo","relogio","desenho","familia","retro","vf","cantarola","maioria","mimica"];
+const DUELOS={reflexo:{e:"🚦",n:"Reflexo",how:"Espere a tela ficar verde e toque. Quem tocar antes da hora queima a largada!",dur:14000},
+ corrida:{e:"👆",n:"Corrida de toques",how:"Quem der 30 toques primeiro vence.",dur:16000},
+ ordem:{e:"🔢",n:"Um a nove",how:"Toque nos números em ordem, do 1 ao 9, o mais rápido possível.",dur:30000}};
 const TEAMS=[{n:"Time Champanhe",e:"🍾",c:"#ffc93c"},{n:"Time Romã",e:"❤️",c:"#ff6b6b"},{n:"Time Lentilha",e:"🍀",c:"#3ddc97"},{n:"Time Ondas",e:"🌊",c:"#5cc8ff"}];
 const AVATARS=["🎉","🍾","🎆","🥳","😎","👑","🦁","🐼","🦊","🐸","🦄","🐙","🐶","🐱","🐢","🦜","🍉","🍍","🍇","🍓","⚽","🎸","🚀","🌵"];
 const REACOES=["😂","👏","😱","🔥","❤️"];
 const TINTAS=["#111a45","#e63946","#f4a300","#2a9d5c","#2f6fed","#8d5a3a","#ffffff"];
-if(typeof module!=="undefined")module.exports={CONTENT,GAMES,ORDER,TEAMS,AVATARS,REACOES,TINTAS,PRENDAS};
+if(typeof module!=="undefined")module.exports={CONTENT,GAMES,ORDER,TEAMS,AVATARS,REACOES,TINTAS,PRENDAS,DUELOS};
