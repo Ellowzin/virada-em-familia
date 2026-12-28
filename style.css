@@ -6,12 +6,12 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 body{font-family:Figtree,system-ui,sans-serif;font-weight:500;color:var(--branco);background:linear-gradient(#0b1546,var(--noite) 40%,var(--mar)) fixed;line-height:1.35;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
-#fogos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fogos{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none}
 /* Ondas do calçadão de Copacabana */
 #calcadao{position:fixed;z-index:4;pointer-events:none;left:0;right:0;bottom:0;height:var(--onda);background:#fff url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='96' viewBox='0 0 240 96' preserveAspectRatio='none'><g fill='%23111a45'><path d='M0 8C40 -8 80 -8 120 14S200 36 240 8V30C200 58 160 58 120 36S40 14 0 30Z'/><path d='M0 56C40 40 80 40 120 62S200 84 240 56V78C200 106 160 106 120 84S40 62 0 78Z'/></g></svg>") repeat-x 0 0/auto 100%;border-top:4px solid #fff}
 .tv #calcadao{animation:andar 40s linear infinite}
 @keyframes andar{to{background-position-x:-960px}}
-#app{position:relative;min-height:100dvh;padding:calc(16px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(var(--onda) + 24px) max(18px,env(safe-area-inset-left));display:flex;flex-direction:column}
+#app{position:relative;min-height:100vh;min-height:100dvh;padding:calc(16px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(var(--onda) + 24px) max(18px,env(safe-area-inset-left));display:flex;flex-direction:column}
 h1,h2,.num{font-family:var(--disp);font-weight:400;line-height:1.08;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -41,7 +41,7 @@ label{font-weight:700}
 .rank .fig,.op>.fig{display:inline-block;width:1.55em;text-align:center}
 .pessoa .foto{width:1.7em;height:1.7em;margin:-.15em 0}.podio .foto{width:1.9em;height:1.9em}.garrafa .foto{width:2em;height:2em}
 /* TV */
-.tv #app{padding:3vh 3.4vw calc(var(--onda) + 3vh);height:100dvh;font-size:clamp(15px,2.3vmin,34px)}
+.tv #app{padding:3vh 3.4vw calc(var(--onda) + 3vh);height:100vh;height:100dvh;font-size:clamp(15px,2.3vmin,34px)}
 .lobby{display:grid;grid-template-columns:minmax(260px,31vw) 1fr;gap:3vw;flex:1;min-height:0}
 .lobby h1{font-size:clamp(2rem,7vmin,6rem);color:var(--ouro)}
 .qr{background:#fff;color:var(--tinta);border-radius:26px;padding:1.6vw;text-align:center}
@@ -107,7 +107,7 @@ label{font-weight:700}
 .toque:active,.toque.on{transform:translateY(9px) scale(.98);box-shadow:0 3px 0 #b8860b}
 .reloginho{font-size:clamp(4rem,22vw,9rem);text-align:center;font-variant-numeric:tabular-nums}
 .palavra{font-family:var(--disp);font-size:clamp(2rem,11vw,3.4rem);line-height:1.1;text-align:center}
-#virada{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;text-align:center;background:#0b1546e6;gap:20px;padding:20px}
+#virada{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;display:grid;place-content:center;justify-items:center;text-align:center;background:#0b1546e6;gap:20px;padding:20px}
 #virada .num{font-size:min(60vmin,60vw);color:var(--ouro);line-height:1}
 #virada h1{font-size:clamp(3.4rem,16vmin,12rem);color:var(--ouro);transform:rotate(-3deg)}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.45em .5em;border-bottom:1px solid #d5dcf6}td,th{white-space:nowrap}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
@@ -119,7 +119,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.45em .5
 #reacoes button{pointer-events:auto;width:50px;height:50px;border-radius:50%;background:#fff;font-size:27px;display:grid;place-items:center;padding:0;box-shadow:0 3px 0 #0b1546}
 #reacoes .pula{animation:pula .3s}@keyframes pula{40%{transform:scale(1.35) rotate(-8deg)}}
 .reage #app{padding-bottom:calc(var(--onda) + 78px)}
-#flutua{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+#flutua{position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;pointer-events:none;z-index:6}
 .voa{position:absolute;bottom:var(--onda);display:grid;justify-items:center;animation:voa 3.3s ease-out forwards}
 .voa .emo{font-size:clamp(2.6rem,11vmin,7rem);line-height:1.15}.voa .quem{background:#fff;color:var(--tinta);border-radius:99px;font-weight:700;padding:.15em .7em .15em .3em;display:flex;align-items:center;gap:.3em;font-size:clamp(.8rem,2.2vmin,1.5rem)}
 @keyframes voa{0%{transform:translateY(40%) scale(.4);opacity:0}12%{transform:translateY(0) scale(1.1);opacity:1}70%{opacity:1}100%{transform:translate(var(--d),-62vh);opacity:0}}
@@ -129,7 +129,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.45em .5
 .tv .ateli .perg{font-size:clamp(1.5rem,5vmin,3.8rem);text-align:left;margin:0}
 .dica{font-size:clamp(1.8rem,6vmin,4rem);font-weight:800;letter-spacing:.06em;color:var(--ouro);overflow-wrap:anywhere;min-height:1.3em}
 .cel .dica{font-size:1.7rem}.entrar{position:sticky;bottom:calc(var(--onda) + 12px);z-index:3}
-.cel .quadro{width:min(100%,44dvh);margin:0 auto}
+.cel .quadro{width:min(100%,44vh);width:min(100%,44dvh);margin:0 auto}
 .chute{background:#0b1546;border:2px solid #4a61bd;border-radius:12px;padding:.25em .7em;display:inline-flex;align-items:center;gap:.4em}
 .tintas{display:flex;justify-content:center;gap:7px}.tintas button{width:40px;height:40px;border-radius:50%;background:var(--c);border:3px solid #fff;padding:0;font-size:19px}.tintas button[aria-pressed=true]{outline:4px solid var(--ouro);outline-offset:1px}
 /* prêmios, cápsula, crianças */

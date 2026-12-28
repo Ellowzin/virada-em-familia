@@ -18,7 +18,7 @@ Nos times, conta a média de pontos das pessoas, então times de tamanhos difere
 
 Quem marcar **Sou criança** recebe perguntas mais fáceis no próprio celular. Durante o jogo, todos podem mandar reações para a tela. No final, saem os prêmios da noite e uma imagem para compartilhar.
 
-Na **Cápsula do tempo**, cada pessoa escreve um desejo para o ano novo. Os desejos ficam guardados só no aparelho que comanda o jogo e abrem depois da meia-noite.
+Na **Cápsula do tempo**, cada pessoa escreve uma lembrança do ano que passou. As lembranças ficam guardadas só no aparelho que comanda o jogo e aparecem na tela depois da meia-noite.
 
 Para ver a contagem da meia-noite antes da hora, abra o site com `?virada=30` no fim do endereço: a virada acontece em 30 segundos.
 
@@ -28,4 +28,4 @@ Para ver a contagem da meia-noite antes da hora, abra o site com `?virada=30` no
 
 ## Créditos
 
-[MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) e as fontes Shrikhand e Figtree (SIL Open Font License).
+[MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT, convertido com esbuild para navegadores mais antigos), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) e as fontes Shrikhand e Figtree (SIL Open Font License).

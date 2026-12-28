@@ -1,3 +1,5 @@
+// Navegadores de TV mais antigos não têm replaceChildren
+if(typeof Element!=="undefined"&&!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...k){while(this.firstChild)this.removeChild(this.firstChild);this.append(...k)};
 // Conteúdo do jogo. As listas com "k" no começo são as das crianças.
 // Nas perguntas, a primeira resposta é sempre a certa (o jogo embaralha).
 const CONTENT = {
