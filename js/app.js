@@ -247,7 +247,7 @@ let quadro={q:null,s:[],v:new Set()};
 const tela=()=>h("canvas",{class:"quadro",width:700,height:700,"data-quadro":1,"aria-label":"Desenho"});
 function risca(c,g){const x=c.getContext("2d"),k=c.width/1000;if(g.c===-1){x.clearRect(0,0,c.width,c.height);return}x.strokeStyle=x.fillStyle=TINTAS[g.c];x.lineWidth=(g.c===6?46:g.w?26:11)*k;x.lineCap=x.lineJoin="round";x.beginPath();x.moveTo(g.p[0]*k,g.p[1]*k);if(g.p.length<4)x.lineTo(g.p[0]*k+.1,g.p[1]*k);for(let i=2;i<g.p.length;i+=2)x.lineTo(g.p[i]*k,g.p[i+1]*k);x.stroke()}
 function pintaTudo(){const c=$("[data-quadro]");if(c&&S&&quadro.q===S.qid)quadro.s.forEach(g=>risca(c,g))}
-function onTraco(m){if(!Array.isArray(m.s))return;if(quadro.q!==m.q)quadro={q:m.q,s:[],v:new Set()};const c=$("[data-quadro]"),dono=S&&S.q&&S.q.actor===pid;m.s.forEach(g=>{if(!g||quadro.v.has(g.n)||!Array.isArray(g.p))return;quadro.v.add(g.n);if(g.c===-1)quadro.s=[];else quadro.s.push(g);if(c&&S.qid===m.q&&!dono)risca(c,g)})}
+function onTraco(m){if(!Array.isArray(m.s))return;if(quadro.q!==m.q)quadro={q:m.q,s:[],v:new Set()};const c=$("[data-quadro]"),dono=role==="cel"&&S&&S.q&&S.q.actor===pid;m.s.forEach(g=>{if(!g||quadro.v.has(g.n)||!Array.isArray(g.p))return;quadro.v.add(g.n);if(g.c===-1)quadro.s=[];else quadro.s.push(g);if(c&&S.qid===m.q&&!dono)risca(c,g)})}
 function telaDesenhista(){const qi=S.qid,c=tela();let cor=0,gros=0,n=0,fila=[],pts=null,ult=null;const nb=Date.now()%1e6*100;
  const manda=()=>{const novos=fila.splice(0);if(!novos.length)return;send({t:"traco",q:qi,w:priv&&priv.w,s:[...(ult||[]),...novos]});ult=novos.slice(-2)};
  const fecha=()=>{if(!pts)return;const g={n:nb+ ++n,c:cor,w:gros,p:pts};fila.push(g);pts=pts.slice(-2)};
