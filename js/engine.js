@@ -38,7 +38,7 @@ class Engine{
   if(q>=this.plan[this.gi].qs.length){q=0;if(++this.gi>=this.plan.length){this.gi--;this.qi=0;return this.finish()}}
   this.espera={n:s.players.filter(p=>s.at-p.seen<OFFLINE).length,ate:Date.now()+30000};this.intro(q)}
  // O aparelho dormiu (tela bloqueada ou outra aba): o tempo parado não conta para ninguém
- acorda(ms){const a=Date.now();this.players.forEach(p=>{p.seen=Math.min(a,p.seen+ms)});if(this.until&&!this.paused)this.until+=ms}
+ acorda(ms){const a=Date.now();this.players.forEach(p=>{p.seen=Math.min(a,p.seen+ms)});if(this.until&&!this.paused)this.until+=ms;if(this.mt)this.mt.at+=ms}
  // Sem internet no aparelho principal, a partida pausa sozinha e volta quando a conexão voltar
  queda(){if(this.solo||this.paused||this.phase==="lobby"||this.phase==="end")return;this.aus=this.online();this.pause(true);this.auto=1}
  volta(){if(!this.auto)return;this.aus.forEach(p=>{p.seen=Date.now()});this.pause(false)}
@@ -53,10 +53,14 @@ class Engine{
  state(){const g=this.plan[this.gi];return{t:"state",sid:this.sid,v:++this.v,phase:this.phase,mode:this.mode,nTeams:this.nTeams,len:this.len,games:this.games,
   players:this.players.map(p=>({i:p.i,n:p.n,a:p.a,f:p.f||undefined,o:p.o||undefined,k:p.k?1:undefined,fg:this.conta(p.i).seq>=3?this.conta(p.i).seq:undefined,t:p.t,s:p.s,on:this.on(p)})),ts:this.tscore.slice(0,this.nTeams),leader:this.leader(),
   left:this.left(),paused:!!this.paused,game:g?{k:g.k,i:this.gi,of:this.plan.length,x2:this.dobro()?1:undefined}:null,roleta:this.roleta,shot:this.shot,rol:this.phase==="roleta"?this.rol:undefined,qid:this.qid(),q:this.q,
-  done:Object.keys(this.ans),taps:this.phase==="play"&&this.q&&this.q.type==="tap"?this.taps:undefined,hits:this.q&&this.q.type==="mime"?this.hits:undefined,res:this.res,dica:this.phase==="play"?this.dica():undefined,chutes:this.phase==="play"&&this.q&&(this.q.type==="draw"||this.q.type==="mime")?this.chutes.slice(-6):undefined,premios:this.phase==="end"?this.premios:undefined,semtv:this.boss&&!this.solo?1:undefined,desejos:this.solo?undefined:Object.keys(this.capsula()).length,mural:!this.solo&&(this.phase==="end"||this.phase==="lobby")&&this.mural.length?this.mural.map(x=>({f:x.f,n:x.n})):undefined,hall:this.phase==="end"||this.phase==="lobby"?this.hall().slice(0,8):undefined}}
+  done:Object.keys(this.ans),taps:this.phase==="play"&&this.q&&this.q.type==="tap"?this.taps:undefined,hits:this.q&&this.q.type==="mime"?this.hits:undefined,res:this.res,dica:this.phase==="play"?this.dica():undefined,chutes:this.phase==="play"&&this.q&&(this.q.type==="draw"||this.q.type==="mime")?this.chutes.slice(-6):undefined,premios:this.phase==="end"?this.premios:undefined,semtv:this.boss&&!this.solo?1:undefined,mt:this.mt?{l:this.faltaMural(),p:this.mt.p||undefined}:undefined,desejos:this.solo?undefined:Object.keys(this.capsula()).length,mural:!this.solo&&(this.phase==="end"||this.phase==="lobby")&&this.mural.length?this.mural.map(x=>({f:x.f,n:x.n})):undefined,hall:this.phase==="end"||this.phase==="lobby"?this.hall().slice(0,8):undefined}}
  push(){clearTimeout(this._p);this._p=null;this._last=Date.now();this.out("state",null,this.state());if(!this.solo)this.store&&this.store.set("sala",this.save())}
  soon(ms=150){if(!this._p)this._p=setTimeout(()=>this.push(),ms)}
- set(phase,ms){this.phase=phase;this.until=ms?Date.now()+ms/this.speed:0;if(this.paused)this.pLeft=ms;this.push()}
+ set(phase,ms){this.phase=phase;this.until=ms?Date.now()+ms/this.speed:0;if(this.paused)this.pLeft=ms;
+  this.mt=phase==="end"&&!this.solo?{l:this.tMural||35000,p:0,at:Date.now()}:null;this.push()}
+ // Tempo até o mural abrir no fim da partida. Na virada ele fica parado e continua depois
+ faltaMural(){const m=this.mt;return m.p?m.l:Math.max(0,m.l-(Date.now()-m.at))}
+ segura(on){const m=this.mt;if(!m||!!m.p===!!on)return;const l=this.faltaMural();m.l=on||!l?l:Math.max(l,8000);m.p=on?1:0;m.at=Date.now();this.push()}
  pause(on){this.auto=0;if(on&&!this.paused){this.paused=1;this.pLeft=this.until?this.until-Date.now():0}
   else if(!on&&this.paused){this.paused=0;if(this.until)this.until=Date.now()+this.pLeft}this.push()}
  tick(){const a=Date.now(),d=a-(this._t||a);this._t=a;if(d>4000)this.acorda(d);

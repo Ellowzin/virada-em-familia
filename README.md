@@ -22,7 +22,7 @@ Nos times, conta a média de pontos das pessoas, então times de tamanhos difere
 
 Quem marcar **Sou criança** recebe perguntas mais fáceis no próprio celular. Quem comanda o jogo também pode marcar, tocando no nome da pessoa na sala. Durante o jogo, todos podem mandar reações para a tela. A cada dois jogos, a **roleta de desafios** sorteia alguém, que escolhe no celular entre dançar, outra prenda ou um shot (com ou sem álcool). O shot pode ser desligado na sala e nunca aparece para quem marcou "Sou criança". Três acertos seguidos dão bônus, e o último jogo vale o dobro. No final, saem os prêmios da noite e uma imagem para compartilhar.
 
-O **Mural da festa** mostra na TV as fotos enviadas pelos celulares e abre sozinho quando a sala fica parada entre as partidas. As fotos ficam só no aparelho principal, por até um dia.
+O **Mural da festa** mostra na TV as fotos enviadas pelos celulares e abre sozinho 35 segundos depois do fim de cada partida, com contagem na tela, e também quando a sala fica parada. Perto da meia-noite ele espera a virada passar. As fotos ficam só no aparelho principal, por até um dia.
 
 Na **Cápsula do tempo**, cada pessoa escreve uma lembrança do ano que passou. As lembranças ficam guardadas só no aparelho que comanda o jogo e aparecem na tela depois da meia-noite.
 

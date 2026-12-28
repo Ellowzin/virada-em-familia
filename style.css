@@ -193,3 +193,4 @@ textarea{width:100%;font:inherit;font-size:1.1rem;padding:.75em .9em;border-radi
 .mlado{width:min(26vw,360px)}.mlado h2{font-size:clamp(1.8rem,6vmin,4rem);color:var(--ouro)}.mlado .qr svg{width:min(100%,30vh)}.mlado .codigo{font-size:clamp(1.2rem,3.6vmin,2.4rem)}
 @media(max-width:899px){#mural{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:18px 18px 28px}.mlado{width:100%}.polaroid img{max-height:54vh}}
 .cel .ops.compacta:not(.lista) .op{min-height:60px;flex-direction:row;justify-content:flex-start;text-align:left;padding:.5em .7em}.cel .ops.compacta .op b{display:none}
+.mconta{background:#fff;color:var(--tinta);border-radius:16px;padding:.6em 1em;text-align:center;border:3px solid var(--ouro)}.mconta[hidden]{display:none}.mconta strong{display:block;font-size:1.2em;font-variant-numeric:tabular-nums}.fotosmural{justify-content:center}.fotosmural .btn{flex:1 1 140px;padding-left:.6em;padding-right:.6em}
