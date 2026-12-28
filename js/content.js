@@ -284,7 +284,7 @@ const GAMES = {
  vf:{cor:["#b3261e","#560f0b"],deco:"✅❌🤥",name:"Verdade ou Mentira",icon:"🤥",how:"A frase é verdade ou é mentira?",dur:15000},
  maioria:{cor:["#00629b","#00304d"],deco:"👀🗳️😂",name:"A Cara de Quem?",icon:"👀",how:"Vote em quem combina com a frase. Ganha ponto quem votar com a maioria.",dur:25000},
 desenho:{cor:["#c2185b","#5c0a2b"],deco:"🎨✏️🖍️",name:"Desenhe e Adivinhe",icon:"🎨",how:"Uma pessoa desenha no celular e o resto escreve o palpite. Não vale falar a resposta!",dur:80000},
- mimica:{cor:["#ad3b00","#4f1a00"],deco:"🎭🤸🙊",name:"Mímica",icon:"🎭",how:"Uma pessoa faz a mímica e o resto adivinha em voz alta. Sem falar!",dur:60000}
+ mimica:{cor:["#ad3b00","#4f1a00"],deco:"🎭🤸🙊",name:"Mímica",icon:"🎭",how:"Uma pessoa faz a mímica e o resto adivinha em voz alta. Sem falar!",dur:90000}
 };
 const PRENDAS=["Imite alguém da família até adivinharem quem é","Cante o refrão de uma música","Faça uma declaração de amor para a ceia","Conte uma piada","Fale como locutor de rodeio por 15 segundos","Fique de estátua por 15 segundos, sem rir","Mande um beijo para cada pessoa da sala","Imite um animal até alguém acertar","Faça um brinde com rima","Elogie a pessoa à sua direita","Desfile como em uma passarela","Diga três vezes, bem rápido: três pratos de trigo para três tigres tristes","Fale como robô até a próxima rodada","Cante Parabéns como cantor de ópera","Narre a festa como se fosse um jogo de futebol","Faça a sua melhor cara de novela"];
 const ORDER=["quiz","brinde","emoji","relogio","desenho","familia","vf","maioria","mimica"];

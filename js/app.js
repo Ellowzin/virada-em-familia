@@ -274,9 +274,11 @@ function patchCel(){const s=S,q=x=>app.querySelector(x);if(!s)return;
  const m=q("[data-msg]");if(m)m.textContent=s.paused?"Jogo pausado":mine.v==null?"":s.done.includes(pid)?`Resposta enviada. Responderam ${s.done.length} de ${s.players.filter(p=>p.on).length}.`:"Enviando…";
  if(s.q.type==="draw")patchDesenho();
  if(s.q.type==="mime"){const act=s.q.actor===pid;const box=q("[data-mime]");
+  // Pede fora do desenho da tela: no aparelho que comanda a resposta chega na mesma hora
+  if(act&&(!priv||priv.q!==s.qid)&&Date.now()-(mine.pediu||0)>900){mine.pediu=Date.now();send({t:"mime",q:s.qid,act:"sync"})}
   se("",[act,priv&&priv.q===s.qid?priv.w:null,mine.lock,s.hits],box,()=>{
-   if(!act){const p=eu(),meu=s.mode!=="teams"||p&&p.t===s.q.team;return h("div",{class:"col centro"},h("div",{class:"emoji"},"🎭"),h("p",{class:"perg"},vez()),h("p",{},meu?"Grite a resposta!":"Agora é a vez do outro time. Só assista."),h("div",{class:"gente"},s.hits.map(x=>h("span",{class:"pessoa"},"✅ "+x.w))))}
-   if(!priv||priv.q!==s.qid){send({t:"mime",q:s.qid,act:"sync"});return h("p",{class:"centro"},"Buscando a palavra…")}
+   if(!act){const p=eu(),meu=s.mode!=="teams"||p&&p.t===s.q.team;return h("div",{class:"col centro"},h("div",{class:"emoji"},"🎭"),h("p",{class:"perg"},vez()),h("p",{},meu?`Fale a resposta em voz alta. ${P(s.q.actor).n} marca quem acertou.`:"Agora é a vez do outro time. Só assista."),h("div",{class:"gente"},s.hits.map(x=>h("span",{class:"pessoa"},"✅ "+x.w))))}
+   if(!priv||priv.q!==s.qid)return h("p",{class:"centro"},"Buscando a palavra…")
    const go=(a,who)=>{if(mine.lock)return;mine.lock=true;Sound.fx(a==="hit"?"certo":"toque");send({t:"mime",q:s.qid,w:priv.w,act:a,who});patchCel();const w=priv.w;setTimeout(()=>{if(mine.lock&&priv&&priv.w===w){mine.lock=false;send({t:"mime",q:s.qid,act:"sync"});if(S)patchCel()}},1600)};
    return[h("p",{class:"centro"},"Faça a mímica, sem falar nada:"),h("div",{class:"palavra"},priv.word),h("p",{class:"centro"},s.hits.length+" certas"),
     s.mode==="teams"?h("button",{class:"btn",disabled:!!mine.lock,onclick:()=>go("hit")},"Acertaram!"):[h("strong",{},"Quem acertou?"),h("div",{class:"row"},s.players.filter(p=>p.on&&p.i!==pid).map(p=>h("button",{class:"pessoa",disabled:!!mine.lock,onclick:()=>go("hit",p.i)},av(p),h("span",{},p.n))))],
