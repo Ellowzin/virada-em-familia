@@ -3,12 +3,13 @@
 const C=typeof module!=="undefined"?require("./content.js"):{CONTENT,GAMES,ORDER,TEAMS};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rid=()=>Math.random().toString(36).slice(2,10);
+const fotoOk=d=>typeof d==="string"&&d.length<40000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d);
 const GRACE=1300, OFFLINE=14000, MAXP=40;
 const COUNT={rapida:{q:3,mime:1,clock:1},normal:{q:5,mime:2,clock:2},longa:{q:8,mime:3,clock:2}};
 class Engine{
  // out(kind,pid,obj): "state" vai para todos, "priv" só para um celular
  constructor(o){this.out=o.out;this.store=o.store;this.speed=o.speed||1;this.solo=!!o.solo;this.boss=o.boss||null;
-  this.sid=rid();this.v=0;this.match=rid();this.players=[];this.phase="lobby";this.mode="solo";this.nTeams=2;this.len="normal";
+  this.sid=rid();this.v=0;this.fotos={};this.match=rid();this.players=[];this.phase="lobby";this.mode="solo";this.nTeams=2;this.len="normal";
   this.games=C.ORDER.slice();this.tscore=[0,0,0,0];this.until=0;this.paused=0;this.plan=[];this.gi=0;this.qi=0;this.q=null;this.res=null;this.ans={};this.taps={};this.hits=[];
   if(o.saved)this.restore(o.saved);
   this.timer=setInterval(()=>this.tick(),100);this.beat=setInterval(()=>this.push(),2000)}
@@ -16,7 +17,7 @@ class Engine{
  save(){return{sid:this.sid,v:this.v,players:this.players,mode:this.mode,nTeams:this.nTeams,len:this.len,games:this.games,at:Date.now()}}
  // Ao reabrir a página, a sala volta para a espera com as mesmas pessoas
  restore(s){this.sid=s.sid;this.v=s.v+1000;this.mode=s.mode;this.nTeams=s.nTeams;this.len=s.len;this.games=s.games;
-  this.players=s.players.map(p=>({...p,s:0,seen:0}))}
+  this.players=s.players.map(p=>({...p,f:null,s:0,seen:0}))}
  on(p){return Date.now()-p.seen<OFFLINE}
  online(){return this.players.filter(p=>this.on(p))}
  get(i){return this.players.find(p=>p.i===i)}
@@ -24,7 +25,7 @@ class Engine{
  left(){if(!this.until)return null;return Math.max(0,(this.paused?this.pLeft:this.until-Date.now())-(this.phase==="play"?GRACE:0))}
  qid(){return this.match+"."+this.gi+"."+this.qi}
  state(){const g=this.plan[this.gi];return{t:"state",sid:this.sid,v:++this.v,phase:this.phase,mode:this.mode,nTeams:this.nTeams,len:this.len,games:this.games,
-  players:this.players.map(p=>({i:p.i,n:p.n,a:p.a,t:p.t,s:p.s,on:this.on(p)})),ts:this.tscore.slice(0,this.nTeams),leader:this.leader(),
+  players:this.players.map(p=>({i:p.i,n:p.n,a:p.a,f:p.f||undefined,t:p.t,s:p.s,on:this.on(p)})),ts:this.tscore.slice(0,this.nTeams),leader:this.leader(),
   left:this.left(),paused:!!this.paused,game:g?{k:g.k,i:this.gi,of:this.plan.length}:null,qid:this.qid(),q:this.q,
   done:Object.keys(this.ans),taps:this.phase==="play"&&this.q&&this.q.type==="tap"?this.taps:undefined,hits:this.q&&this.q.type==="mime"?this.hits:undefined,res:this.res,hall:this.phase==="end"||this.phase==="lobby"?this.hall().slice(0,8):undefined}}
  push(){clearTimeout(this._p);this._p=null;this._last=Date.now();this.out("state",null,this.state());if(!this.solo)this.store&&this.store.set("sala",this.save())}
@@ -43,6 +44,10 @@ class Engine{
   case"hello":{const n=String(m.n||"").trim().slice(0,14)||"Convidado",a=String(m.a||"🎉").slice(0,8);
    if(!p){if(this.players.length>=MAXP)return;p={i:m.i,n,a,t:this.smallTeam(),s:0,seen:Date.now()};this.players.push(p)}
    let nn=n,k=2;while(this.players.some(x=>x!==p&&x.n.toLowerCase()===nn.toLowerCase()))nn=n.slice(0,12)+" "+k++;p.n=nn;p.a=a;this.soon(60);this.sendPriv(p.i);break}
+  // Fotos vão em mensagens separadas do estado e ficam só na memória do aparelho principal
+  case"foto":if(!p)break;if(m.d==null){p.f=null;delete this.fotos[p.i];this.soon(60)}
+   else if(typeof m.f==="string"&&m.f.length<=16&&fotoOk(m.d)&&p.f!==m.f){p.f=m.f;this.fotos[p.i]={f:m.f,d:m.d};this.out("foto",null,{t:"foto",f:m.f,d:m.d});this.soon(60)}break;
+  case"pede":{const x=p&&Object.values(this.fotos).find(x=>x.f===m.f);if(x)this.out("priv",p.i,{t:"foto",f:x.f,d:x.d});break}
   case"bye":this.kick(m.i);break;
   case"team":if(p&&this.phase==="lobby"&&Number.isInteger(m.team)&&m.team>=0&&m.team<this.nTeams){p.t=m.team;this.soon(60)}break;
   case"ans":if(p&&this.live(m)&&!(p.i in this.ans)&&(this.q.type==="choice"||this.q.type==="clock")){
@@ -58,7 +63,7 @@ class Engine{
     else if(m.cmd==="next"&&m.q===this.qid()+this.phase&&["reveal","score","intro"].includes(this.phase))this.next();
     else if(m.cmd==="lobby"&&this.phase==="end")this.lobby();break}}
  live(m){return this.phase==="play"&&!!this.q&&!this.paused&&m.q===this.qid()}
- kick(i){this.players=this.players.filter(p=>p.i!==i);this.push()}
+ kick(i){delete this.fotos[i];this.players=this.players.filter(p=>p.i!==i);this.push()}
  sendPriv(i){if(this.phase==="play"&&this.q&&this.q.type==="mime"&&this.q.actor===i)this.out("priv",i,{t:"priv",q:this.qid(),w:this.wi,word:this.words[this.wi]})}
  smallTeam(){let b=0,bn=1e9;for(let t=0;t<this.nTeams;t++){const n=this.players.filter(p=>p.t===t).length;if(n<bn){bn=n;b=t}}return b}
  cfg(c){Object.assign(this,c);if(c.nTeams)this.players.forEach(p=>{if(p.t>=this.nTeams){p.t=-1;p.t=this.smallTeam()}});this.push()}
@@ -91,7 +96,7 @@ class Engine{
  play(){const g=this.plan[this.gi];const src=g.qs[this.qi];this.ans={};this.taps={};this.hits=[];this.res=null;this.ok=src.ok;this.why=src.why;
   let dur=C.GAMES[g.k].dur;const q={type:src.type,n:this.qi+1,of:g.qs.length};
   if(src.type==="choice"){q.text=src.text;q.emoji=src.emoji;q.opts=src.opts}
-  if(src.type==="vote"){const c=this.online();this.cands=c.map(p=>p.i);q.type="choice";q.vote=1;q.text=src.text;q.opts=c.map(p=>p.a+" "+p.n)}
+  if(src.type==="vote"){const c=this.online();this.cands=c.map(p=>p.i);q.type="choice";q.vote=1;q.text=src.text;q.opts=c.map(p=>p.n);q.ids=c.map(p=>p.i)}
   if(src.type==="clock")q.target=src.target;
   if(src.type==="mime"){let act=this.get(src.actor);
    if(!act||!this.on(act)){const alt=this.online().filter(p=>this.mode!=="teams"||!act||p.t===act.t);act=alt[0]}

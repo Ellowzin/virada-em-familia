@@ -36,6 +36,10 @@ label{font-weight:700}
 .inicio h1{font-size:clamp(3.2rem,15vw,6.5rem);color:var(--ouro);transform:rotate(-3deg);margin-bottom:.1em}
 .opcoes{display:grid;gap:18px}.inicio .btn{width:100%;text-align:left;display:grid;gap:2px}.inicio .btn small{font-weight:500;font-size:.92rem}
 .contagem{font-weight:700;color:var(--nevoa)}
+.foto{width:1.55em;height:1.55em;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;flex:none}
+.bolinha .foto{width:100%;height:100%}.bolinha{overflow:hidden;flex:none}.bolinha.previa{width:4.4rem;height:4.4rem;font-size:2.6rem;border-color:#aab6e6}.some{display:none}
+.rank .fig,.op>.fig{display:inline-block;width:1.55em;text-align:center}
+.pessoa .foto{width:1.7em;height:1.7em;margin:-.15em 0}.podio .foto{width:1.9em;height:1.9em}.garrafa .foto{width:2em;height:2em}
 /* TV */
 .tv #app{padding:3vh 3.4vw calc(var(--onda) + 3vh);height:100dvh;font-size:clamp(15px,2.3vmin,34px)}
 .lobby{display:grid;grid-template-columns:minmax(260px,31vw) 1fr;gap:3vw;flex:1;min-height:0}
@@ -77,9 +81,9 @@ label{font-weight:700}
 .rank li{display:grid;grid-template-columns:2.2em auto 1fr auto auto;gap:.6em;align-items:center;background:#fff;color:var(--tinta);border-radius:14px;padding:.45em .9em;font-weight:700;border-left:.5em solid var(--t,#fff)}
 .rank .num{text-align:right}.rank .mais{color:#0b7a4b;font-weight:800}
 .rank li.eu{background:var(--ouro)}
-.rank2{display:grid;grid-template-columns:1fr 1fr;gap:3vw;width:100%}
+.rank2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3vw;width:100%}
 .podio{display:flex;align-items:flex-end;justify-content:center;gap:1.4vw;margin-top:auto}
-.podio div{background:#fff;color:var(--tinta);border-radius:18px 18px 0 0;text-align:center;width:min(24vw,340px);padding:1.4vh 1vw;display:flex;flex-direction:column;border-top:.6em solid var(--t)}
+.podio div{background:#fff;color:var(--tinta);border-radius:18px 18px 0 0;text-align:center;flex:1 1 0;min-width:0;max-width:340px;overflow-wrap:anywhere;padding:1.4vh 1vw;display:flex;flex-direction:column;border-top:.6em solid var(--t)}
 .podio .a{font-size:3em;line-height:1.15}.podio .num{font-size:1.7em}
 .podio .p1{height:44vh;--t:var(--ouro)}.podio .p2{height:33vh;--t:#b9c6d9}.podio .p3{height:26vh;--t:#e39a5b}
 .garrafas{display:flex;justify-content:center;gap:2vw;align-items:flex-end;flex:1;flex-wrap:wrap}
@@ -97,7 +101,7 @@ label{font-weight:700}
 .cel .emoji{font-size:clamp(3rem,17vw,5rem)}
 .eutopo{display:flex;align-items:center;gap:10px;font-weight:700}.eutopo .num{margin-left:auto;font-size:1.4rem;color:var(--ouro)}
 .bolinha{font-size:1.7rem;width:2.5rem;height:2.5rem;background:#fff;border-radius:50%;display:grid;place-items:center;border:3px solid var(--t,#fff)}
-.avs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.avs button{padding:0;font-size:1.65rem;background:#eef1ff;border-radius:12px;aspect-ratio:1.15;border:3px solid transparent}.avs button[aria-pressed=true]{border-color:var(--tinta);background:var(--ouro)}
+.avs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.avs button{padding:0;font-size:1.45rem;background:#eef1ff;border-radius:12px;aspect-ratio:.92;border:3px solid transparent}.avs button[aria-pressed=true]{border-color:var(--tinta);background:var(--ouro)}
 .resultado .grande{font-size:5rem;line-height:1.1}.resultado h2{font-size:2.5rem}.resultado .num{font-size:2rem;color:var(--ouro)}
 .toque{width:min(78vw,340px);aspect-ratio:1;border-radius:50%;background:var(--ouro);color:var(--tinta);font-size:7rem;margin:auto;display:grid;place-items:center;box-shadow:0 12px 0 #b8860b;touch-action:none}
 .toque:active,.toque.on{transform:translateY(9px) scale(.98);box-shadow:0 3px 0 #b8860b}

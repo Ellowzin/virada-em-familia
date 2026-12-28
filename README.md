@@ -20,7 +20,7 @@ Para ver a contagem da meia-noite antes da hora, abra o site com `?virada=30` no
 
 ## Como funciona
 
-É um site estático, sem etapa de build. As regras rodam no aparelho principal (`js/engine.js`), e os aparelhos conversam por servidores MQTT públicos e gratuitos (`js/net.js`), usados ao mesmo tempo para um cobrir a queda do outro. As mensagens vão criptografadas com uma chave gerada a partir do código da sala. As perguntas ficam em `js/content.js`, e as músicas e os sons são gerados pelo navegador em `js/audio.js`.
+É um site estático, sem etapa de build. As regras rodam no aparelho principal (`js/engine.js`), e os aparelhos conversam por servidores MQTT públicos e gratuitos (`js/net.js`), usados ao mesmo tempo para um cobrir a queda do outro. As mensagens vão criptografadas com uma chave gerada a partir do código da sala, inclusive as fotos de perfil. A foto é recortada e reduzida no próprio celular e fica só na memória do aparelho principal: ela não vai para o repositório nem para o ranking salvo. As perguntas ficam em `js/content.js`, e as músicas e os sons são gerados pelo navegador em `js/audio.js`.
 
 ## Créditos
 

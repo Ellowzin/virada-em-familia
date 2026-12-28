@@ -5,7 +5,7 @@ const BROKERS=(()=>{const b=new URLSearchParams(location.search).get("broker");r
 class Net{
  constructor(code,role,pid,onmsg,onstatus){this.role=role;this.pid=pid;this.onmsg=onmsg;this.onstatus=onstatus||(()=>{});this.seen=new Set();this.clients=[];this.up=0;this.ready=this.init(code)}
  async init(code){const enc=new TextEncoder();const base=await crypto.subtle.importKey("raw",enc.encode(code),"PBKDF2",false,["deriveBits"]);
-  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode("virada-em-familia/1"),iterations:150000},base,512));
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode("virada-em-familia/2"),iterations:300000},base,512));
   if(this.closed)return;
   this.key=await crypto.subtle.importKey("raw",bits.slice(0,32),"AES-GCM",false,["encrypt","decrypt"]);
   this.topic="vf1/"+[...bits.slice(32,48)].map(b=>b.toString(16).padStart(2,"0")).join("");
