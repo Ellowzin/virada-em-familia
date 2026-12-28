@@ -12,9 +12,13 @@ Sem TV? Escolha **Jogar só com celulares**: um celular comanda e joga junto. Ta
 
 ## Os jogos
 
-Quiz da Virada, Estoura a Champanhe, Que emoji é esse?, Relógio da Virada, Verdade ou Mentira, A Cara de Quem?, Mímica e Perguntas da Família (criadas por vocês).
+Quiz da Virada, Estoura a Champanhe, Que emoji é esse?, Relógio da Virada, Verdade ou Mentira, A Cara de Quem?, Desenhe e Adivinhe, Mímica e Perguntas da Família (criadas por vocês).
 
 Nos times, conta a média de pontos das pessoas, então times de tamanhos diferentes disputam de igual para igual. O **Ranking da festa** soma todas as partidas e fica guardado no aparelho que comanda o jogo.
+
+Quem marcar **Sou criança** recebe perguntas mais fáceis no próprio celular. Durante o jogo, todos podem mandar reações para a tela. No final, saem os prêmios da noite e uma imagem para compartilhar.
+
+Na **Cápsula do tempo**, cada pessoa escreve um desejo para o ano novo. Os desejos ficam guardados só no aparelho que comanda o jogo e abrem depois da meia-noite.
 
 Para ver a contagem da meia-noite antes da hora, abra o site com `?virada=30` no fim do endereço: a virada acontece em 30 segundos.
 

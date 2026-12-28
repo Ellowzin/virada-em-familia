@@ -114,6 +114,33 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.45em .5
 .tv .chip{font-size:.84em}.tv .lobby .col{gap:1.6vmin}.tv .rank{align-content:start}.tv .rank li{font-size:clamp(1rem,3.1vmin,2.3rem)}
 .tv .podio strong,.tv .podio .num{font-size:1.5em}
 .qr{display:flex;flex-direction:column;justify-content:center;gap:.6em}
+/* reações */
+#reacoes{position:fixed;left:0;right:0;bottom:calc(var(--onda) + 8px);display:flex;justify-content:center;gap:8px;z-index:5;pointer-events:none}
+#reacoes button{pointer-events:auto;width:50px;height:50px;border-radius:50%;background:#fff;font-size:27px;display:grid;place-items:center;padding:0;box-shadow:0 3px 0 #0b1546}
+#reacoes .pula{animation:pula .3s}@keyframes pula{40%{transform:scale(1.35) rotate(-8deg)}}
+.reage #app{padding-bottom:calc(var(--onda) + 78px)}
+#flutua{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+.voa{position:absolute;bottom:var(--onda);display:grid;justify-items:center;animation:voa 3.3s ease-out forwards}
+.voa .emo{font-size:clamp(2.6rem,11vmin,7rem);line-height:1.15}.voa .quem{background:#fff;color:var(--tinta);border-radius:99px;font-weight:700;padding:.15em .7em .15em .3em;display:flex;align-items:center;gap:.3em;font-size:clamp(.8rem,2.2vmin,1.5rem)}
+@keyframes voa{0%{transform:translateY(40%) scale(.4);opacity:0}12%{transform:translateY(0) scale(1.1);opacity:1}70%{opacity:1}100%{transform:translate(var(--d),-62vh);opacity:0}}
+/* desenho */
+.quadro{background:#fff;border-radius:18px;touch-action:none;display:block;aspect-ratio:1}
+.tv .ateli{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3vw;flex:1;min-height:0;align-items:center;margin-top:1.5vh}.tv .quadro{height:min(68vh,56vw);width:auto}
+.tv .ateli .perg{font-size:clamp(1.5rem,5vmin,3.8rem);text-align:left;margin:0}
+.dica{font-size:clamp(1.8rem,6vmin,4rem);font-weight:800;letter-spacing:.06em;color:var(--ouro);overflow-wrap:anywhere;min-height:1.3em}
+.cel .dica{font-size:1.7rem}.entrar{position:sticky;bottom:calc(var(--onda) + 12px);z-index:3}
+.cel .quadro{width:min(100%,44dvh);margin:0 auto}
+.chute{background:#0b1546;border:2px solid #4a61bd;border-radius:12px;padding:.25em .7em;display:inline-flex;align-items:center;gap:.4em}
+.tintas{display:flex;justify-content:center;gap:7px}.tintas button{width:40px;height:40px;border-radius:50%;background:var(--c);border:3px solid #fff;padding:0;font-size:19px}.tintas button[aria-pressed=true]{outline:4px solid var(--ouro);outline-offset:1px}
+/* prêmios, cápsula, crianças */
+.premios{list-style:none;padding:0;display:grid;gap:.6em}.tv .premios{grid-template-columns:1fr 1fr}
+.premios li{background:#fff;color:var(--tinta);border-radius:16px;padding:.6em .8em;display:flex;gap:.7em;align-items:center;font-size:.95em}.premios li.eu{background:var(--ouro)}.premios .pe{font-size:2em}.premios .dono{display:flex;align-items:center;gap:.35em;font-weight:700}.premios strong{font-family:var(--disp);font-weight:400;font-size:1.1em}
+.previaimg{width:min(100%,300px);border-radius:14px;display:block}a.btn{text-decoration:none;display:block;text-align:center}
+textarea{width:100%;font:inherit;font-size:1.1rem;padding:.75em .9em;border-radius:12px;border:2px solid #aab6e6;color:var(--tinta);resize:vertical}
+.crianca{gap:10px;padding:.2em 0}.crianca input{width:26px;height:26px;accent-color:var(--mar)}.crianca small{font-weight:500}
+.carta .papel{max-width:900px;padding:1.6em;transform:rotate(-1.5deg)}.dx{font-size:clamp(1.5rem,6vmin,4rem);font-weight:700;line-height:1.25;margin-bottom:.5em;overflow-wrap:anywhere}
+.selo{position:fixed;left:50%;top:30%;transform:translateX(-50%);background:#fff;color:var(--tinta);border-radius:16px;padding:.8em 1.3em;font-weight:800;font-size:1.2rem;z-index:12;white-space:nowrap}
+.kidres{background:#0b1546;border-radius:14px;padding:.4em 1em}
 @media(min-width:900px){.inicio.larga{max-width:980px}.larga .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:18px}.larga h1{font-size:min(6.2rem,15vh)}}
 @media(max-width:760px){.lobby{grid-template-columns:1fr}.tv #app{height:auto}.rolar{overflow:visible}.rank2{grid-template-columns:1fr}.tv .ops.muitos{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
