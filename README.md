@@ -16,7 +16,7 @@ Quiz da Virada, Estoura a Champanhe, Que emoji é esse?, Relógio da Virada, Ver
 
 Nos times, conta a média de pontos das pessoas, então times de tamanhos diferentes disputam de igual para igual. O **Ranking da festa** soma todas as partidas e fica guardado no aparelho que comanda o jogo.
 
-Quem marcar **Sou criança** recebe perguntas mais fáceis no próprio celular. Durante o jogo, todos podem mandar reações para a tela. No final, saem os prêmios da noite e uma imagem para compartilhar.
+Quem marcar **Sou criança** recebe perguntas mais fáceis no próprio celular. Durante o jogo, todos podem mandar reações para a tela. A cada dois jogos, a **roleta de desafios** sorteia alguém, que escolhe no celular entre dançar, outra prenda ou um shot (com ou sem álcool). O shot pode ser desligado na sala e nunca aparece para quem marcou "Sou criança". Três acertos seguidos dão bônus, e o último jogo vale o dobro. No final, saem os prêmios da noite e uma imagem para compartilhar.
 
 Na **Cápsula do tempo**, cada pessoa escreve uma lembrança do ano que passou. As lembranças ficam guardadas só no aparelho que comanda o jogo e aparecem na tela depois da meia-noite.
 

@@ -10,7 +10,7 @@ class Net{
   this.key=await crypto.subtle.importKey("raw",bits.slice(0,32),"AES-GCM",false,["encrypt","decrypt"]);
   this.topic="vf1/"+[...bits.slice(32,48)].map(b=>b.toString(16).padStart(2,"0")).join("");
   const subs=this.role==="host"?["/h"]:["/a","/p/"+this.pid];
-  this.clients=BROKERS.map(url=>{const c=mqtt.connect(url,{clientId:"vf"+crypto.getRandomValues(new Uint32Array(2)).join("").slice(0,18),reconnectPeriod:2500,connectTimeout:8000,keepalive:25,clean:true,queueQoSZero:false});
+  this.clients=BROKERS.map(url=>{const c=mqtt.connect(url,{clientId:"vf"+crypto.getRandomValues(new Uint32Array(2)).join("").slice(0,18),reconnectPeriod:2500,connectTimeout:8000,keepalive:12,clean:true,queueQoSZero:false});
    c.on("connect",()=>{c.subscribe(subs.map(s=>this.topic+s),{qos:0},()=>{this.status();this.onopen&&this.onopen()})});
    c.on("close",()=>this.status());c.on("error",()=>{});c.on("message",(t,p)=>this.recv(p));return c})}
  status(){const n=this.clients.filter(c=>c.connected).length;if(n!==this.up){this.up=n;this.onstatus(n)}}
@@ -21,5 +21,7 @@ class Net{
   const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},this.key,body));const out=new Uint8Array(12+ct.length);out.set(iv);out.set(ct,12);
   const t=this.topic+(kind==="p"?"/p/"+pid:"/"+kind);this.clients.forEach(c=>{if(c.connected)c.publish(t,out,{qos:0})})}
  wake(){this.clients.forEach(c=>{if(!c.connected&&!c.reconnecting)try{c.reconnect()}catch(e){}})}
+ // Troca de antena no 4G deixa conexões mortas que parecem abertas: derruba e conecta de novo
+ refaz(){this.clients.forEach(c=>{try{if(c.connected)c.stream.destroy();else if(!c.reconnecting)c.reconnect()}catch(e){}})}
  close(){this.closed=true;this.clients.forEach(c=>c.end(true))}
 }

@@ -37,11 +37,17 @@ const Sound=(()=>{let ctx,master,music,sfx,noise,timer=null,song=null,step=0,nex
   rolha:t=>{tone(50,t,.12,.9,"sine",sfx,80);hit(t+.03,.6,.3,3000)},
   intro:t=>[60,67,72,76].forEach((n,k)=>tone(n,t+k*.1,.3,.35,"sawtooth")),
   fogos:t=>{tone(70,t,.5,.12,"sine",sfx,96);hit(t+.5,.9,.6,700,"lowpass");hit(t+.55,.8,.12,5000)},
+   tambor:t=>{for(let i=0;i<26;i++){const k=t+i*.062;tone(43,k,.09,.12+i*.018,"sine",sfx,36);hit(k,.05,.05+i*.009,1400,"bandpass")}},
+  prato:t=>{hit(t,1.1,.45,5200);tone(36,t,.3,.8,"sine",sfx,24)},
+  giro:t=>tone(86,t,.035,.25,"square"),
+  bonus:t=>[79,83,86,91].forEach((n,k)=>tone(n,t+k*.05,.14,.35)),
   vitoria:t=>[60,64,67,72,67,72,76,79].forEach((n,k)=>{tone(n,t+k*.13,.35,.4,"sawtooth");tone(n+12,t+k*.13,.35,.2)})};
  function fx(n){if(ctx&&ctx.state==="running"&&vol.on)FX[n](ctx.currentTime+.005)}
  const once=()=>init();addEventListener("pointerdown",once);addEventListener("keydown",once);
  document.addEventListener("visibilitychange",()=>{if(ctx){document.hidden?ctx.suspend():ctx.resume()}});
- return{init,fx,play,get on(){return vol.on},get music(){return vol.music},
+ // Baixa a música enquanto o narrador fala
+ function duck(on){if(ctx)music.gain.setTargetAtTime(vol.music?(on?.1:.32):0,ctx.currentTime,.15)}
+ return{init,fx,play,duck,get on(){return vol.on},get music(){return vol.music},
   toggle(){vol.on=!vol.on;localStorage.setItem("vf-som",vol.on?"1":"0");if(ctx)master.gain.value=vol.on?.8:0;return vol.on},
   toggleMusic(){vol.music=!vol.music;localStorage.setItem("vf-musica",vol.music?"1":"0");if(ctx)music.gain.value=vol.music?.32:0;return vol.music},
   _probe(){return{state:ctx&&ctx.state,song,step}}}})();
