@@ -194,3 +194,7 @@ textarea{width:100%;font:inherit;font-size:1.1rem;padding:.75em .9em;border-radi
 @media(max-width:899px){#mural{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:18px 18px 28px}.mlado{width:100%}.polaroid img{max-height:54vh}}
 .cel .ops.compacta:not(.lista) .op{min-height:60px;flex-direction:row;justify-content:flex-start;text-align:left;padding:.5em .7em}.cel .ops.compacta .op b{display:none}
 .mconta{background:#fff;color:var(--tinta);border-radius:16px;padding:.6em 1em;text-align:center;border:3px solid var(--ouro)}.mconta[hidden]{display:none}.mconta strong{display:block;font-size:1.2em;font-variant-numeric:tabular-nums}.fotosmural{justify-content:center}.fotosmural .btn{flex:1 1 140px;padding-left:.6em;padding-right:.6em}
+.convite{text-align:left}.convite h3{margin:0 0 .3em}.convite p{margin:.35em 0}.convite .como{color:#3c4a86;font-size:.95em}
+.convite.tela{max-width:min(94%,900px);max-height:100%;overflow:auto;font-size:clamp(1rem,2.9vmin,2rem);padding:1.2em 1.5em}.convite.tela .emoji{font-size:2.6em;line-height:1}.convite.tela h2{font-size:1.9em;margin:.2em 0}.convite.tela ol{margin:.7em 0 0;padding-left:1.4em;font-weight:700}.convite.tela li{margin:.25em 0}
+.opcoes{display:grid;gap:10px;width:100%}.opcoes .papel{padding:.6em .8em;text-align:left;font-weight:700;font-size:1.1em}.opcoes .pe{font-size:1.4em}
+.pulos{justify-content:center;gap:8px}.pulos .chip{padding:.45em .8em;font-size:.95rem}.pulos~.quadro{max-width:min(100%,calc(100dvh - 430px));min-width:220px}

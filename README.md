@@ -16,13 +16,15 @@ Quiz da Virada, Estoura a Champanhe, Que emoji é esse?, Relógio da Virada, Ver
 
 Na Mímica e no Cantarola, dá para responder em voz alta (quem está na vez toca no nome de quem acertou) ou escrever no celular (a resposta certa conta sozinha). O jogo não usa o microfone.
 
+No Desenhe e Adivinhe e no Cantarola, quem está na vez pode pular o desenho ou a música até 3 vezes, ou passar a vez para outra pessoa sorteada (do mesmo time, nas partidas em equipe).
+
 **Quem é na foto?** entra quando há 3 pessoas na sala e 2 fotos antigas enviadas pelo celular.
 
 Nos times, conta a média de pontos das pessoas, então times de tamanhos diferentes disputam de igual para igual. O **Ranking da festa** soma todas as partidas e fica guardado no aparelho que comanda o jogo.
 
 Quem marcar **Sou criança** recebe perguntas mais fáceis no próprio celular. Quem comanda o jogo também pode marcar, tocando no nome da pessoa na sala. Durante o jogo, todos podem mandar reações para a tela. A cada dois jogos, a **roleta de desafios** sorteia alguém, que escolhe no celular entre dançar, outra prenda ou um shot (com ou sem álcool). O shot pode ser desligado na sala e nunca aparece para quem marcou "Sou criança". Três acertos seguidos dão bônus, e o último jogo vale o dobro. No final, saem os prêmios da noite e uma imagem para compartilhar.
 
-O **Mural da festa** mostra na TV as fotos enviadas pelos celulares e abre sozinho 35 segundos depois do fim de cada partida, com contagem na tela, e também quando a sala fica parada. Perto da meia-noite ele espera a virada passar. As fotos ficam só no aparelho principal, por até um dia.
+O **Mural da festa** mostra na TV as fotos enviadas pelos celulares e abre sozinho 35 segundos depois do fim de cada partida, com contagem na tela, e também quando a sala fica parada. Perto da meia-noite ele espera a virada passar. O texto do convite para mandar fotos é a constante `CONVITE`, em `js/app.js`. As fotos ficam só no aparelho principal, por até um dia.
 
 Na **Cápsula do tempo**, cada pessoa escreve uma lembrança do ano que passou. As lembranças ficam guardadas só no aparelho que comanda o jogo e aparecem na tela depois da meia-noite.
 
