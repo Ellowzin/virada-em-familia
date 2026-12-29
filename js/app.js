@@ -352,7 +352,7 @@ function patchCel(){const s=S,q=x=>app.querySelector(x);if(!s)return;if(s.phase=
    const go=(a,who)=>{if(mine.lock)return;mine.lock=true;Sound.fx(a==="hit"?"certo":"toque");send({t:"mime",q:s.qid,w:priv.w,act:a,who});patchCel();const w=priv.w;setTimeout(()=>{if(mine.lock&&priv&&priv.w===w){mine.lock=false;send({t:"mime",q:s.qid,act:"sync"});if(S)patchCel()}},1600)};
    return[h("p",{class:"centro"},s.q.sing?"Cantarole sem cantar a letra:":"Faça a mímica, sem falar nada:"),h("div",{class:"palavra"},priv.word),h("p",{class:"centro"},s.hits.length===1?"1 certa":s.hits.length+" certas"),
     s.mode==="teams"?h("button",{class:"btn",disabled:!!mine.lock,onclick:()=>go("hit")},"Acertaram falando!"):[h("strong",{},"Alguém acertou falando? Toque no nome:"),h("div",{class:"row"},s.players.filter(p=>p.on&&p.i!==pid).map(p=>h("button",{class:"pessoa",disabled:!!mine.lock,onclick:()=>go("hit",p.i)},av(p),h("span",{},p.n))))],
-    (!s.q.sing||s.q.pl>0)&&h("button",{class:"btn claro",disabled:!!mine.lock,onclick:()=>go("skip")},s.q.sing?`Pular música (${s.q.pl})`:"Pular palavra"),s.q.sing&&botaoPassa(s.hits.length?"Terminar minha vez":"Passar a vez")]})}}
+    (!s.q.sing||s.q.pl>0)&&h("button",{class:"btn claro",disabled:!!mine.lock,onclick:()=>go("skip")},s.q.sing?`Pular música (${s.q.pl})`:"Pular palavra"),botaoPassa(s.hits.length?"Terminar minha vez":"Passar a vez")]})}}
 // Pede um segundo toque, para ninguém passar a vez sem querer
 function botaoPassa(t,cl="link"){let sure=false;const qi=S.qid;return h("button",{class:cl,"data-passa":1,onclick:e=>{const b=e.currentTarget;if(!sure){sure=true;b.textContent="Toque de novo para confirmar";setTimeout(()=>{sure=false;b.textContent=t},3000);return}send({t:"passa",q:qi})}},t)}
 

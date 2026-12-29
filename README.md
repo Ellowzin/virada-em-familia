@@ -16,7 +16,7 @@ Quiz da Virada, Estoura a Champanhe, Que emoji é esse?, Relógio da Virada, Ver
 
 Na Mímica e no Cantarola, dá para responder em voz alta (quem está na vez toca no nome de quem acertou) ou escrever no celular (a resposta certa conta sozinha). O jogo não usa o microfone.
 
-No Desenhe e Adivinhe e no Cantarola, quem está na vez pode pular o desenho ou a música até 3 vezes, ou passar a vez para outra pessoa sorteada (do mesmo time, nas partidas em equipe).
+No Desenhe e Adivinhe e no Cantarola, quem está na vez pode pular o desenho ou a música até 3 vezes, ou passar a vez para outra pessoa sorteada (do mesmo time, nas partidas em equipe). Na Mímica, dá para pular palavras sem limite e também passar a vez.
 
 **Quem é na foto?** entra quando há 3 pessoas na sala e 2 fotos antigas enviadas pelo celular.
 

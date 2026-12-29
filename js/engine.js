@@ -102,8 +102,8 @@ class Engine{
     if(novos.length&&this.tracos.length<1500){novos.forEach(x=>{this.tn.add(x.n);if(x.c===-1)this.tracos=[];this.tracos.push(x)});this.out("traco",null,{t:"traco",q:this.qid(),s:novos})}}break;
   case"troca":if(p&&this.live(m)&&this.q.type==="draw"&&p.i===this.q.actor){if(m.w===this.wi&&this.q.pl>0&&!Object.keys(this.ans).length){this.q.pl--;this.wi=(this.wi+1)%this.words.length;
     if(this.tracos.length){const x={n:-1-this.wi,c:-1,w:0,p:[]};this.tn.add(x.n);this.tracos=[x];this.out("traco",null,{t:"traco",q:this.qid(),s:[x]})}this.soon(40)}this.sendPriv(p.i)}break;
-  // Quem desenha ou cantarola pode passar a vez. Se já acertaram uma música, os pontos valem e a vez só termina
-  case"passa":if(p&&this.live(m)&&p.i===this.q.actor&&(this.q.type==="draw"&&!Object.keys(this.ans).length||this.q.sing)){if(this.hits.length)this.next();else this.passaVez()}break;
+  // Quem desenha, cantarola ou faz mímica pode passar a vez. Se já acertaram alguma, os pontos valem e a vez só termina
+  case"passa":if(p&&this.live(m)&&p.i===this.q.actor&&(this.q.type==="draw"&&!Object.keys(this.ans).length||this.q.type==="mime")){if(this.hits.length)this.next();else this.passaVez()}break;
   case"chute":if(p&&this.live(m)&&this.q.type==="mime"&&p.i!==this.q.actor&&(this.mode!=="teams"||p.t===this.q.team)){const x=String(m.x||"").trim().slice(0,30);if(!limpa(x))break;const w=this.words[this.wi];
     if(acerta(x,w,this.q.sing)){this.hits.push({w,who:p.i});this.wi=(this.wi+1)%this.words.length;this.out("priv",p.i,{t:"chute",x,ok:1});this.sendPriv(this.q.actor);this.soon(40)}
     else{const perto=partes(x).some(a=>a.length>3&&partes(w).some(b=>igual(a,b)));this.out("priv",p.i,{t:"chute",perto,x});if(!perto){this.chutes.push({i:p.i,x});this.soon()}}break}
