@@ -30,7 +30,7 @@ Na **Cápsula do tempo**, cada pessoa escreve até 10 lembranças do ano que pas
 
 No último minuto do ano, o jogo trava e todos os aparelhos mostram a contagem. Os celulares mandam reações para a tela. Depois da meia-noite, quem comanda abre a cápsula do tempo e as fotos, e cada pessoa escolhe entre voltar à partida ou sair.
 
-Para testar antes da hora, abra o site com `?virada=180` no fim do endereço, em todos os aparelhos: a virada acontece em 180 segundos.
+Para testar antes da hora, abra o site com `?virada=180` no fim do endereço, só no aparelho principal: a virada acontece em 180 segundos, e quem entra pelo QR Code recebe a mesma contagem. O teste perde o efeito 30 minutos depois.
 
 ## Como funciona
 

@@ -15,7 +15,8 @@ let me=store.get("eu")||{n:"",a:AVATARS[Math.floor(Math.random()*AVATARS.length)
 
 if(me.a&&!AVATARS.includes(me.a))me.a=AVATARS[0];
 let desvio=0;const agora=()=>Date.now()+desvio;
-const teste=new URLSearchParams(location.search).get("virada"),t0=Date.now()+(+teste||0)*1000,CAP=teste?"lembrancas-teste":"lembrancas";
+// ?virada=180: virada de teste em 180 s. O endereço passa a levar a hora exata, para o QR Code deixar todos na mesma contagem; 30 min depois o teste perde o efeito
+const [teste,t0]=(()=>{const u=new URL(location.href),v=+u.searchParams.get("virada");if(!v)return[0,0];const t=v>1e9?v*1000:Date.now()+v*1000,vale=Date.now()-t<18e5;if(vale)u.searchParams.set("virada",Math.round(t/1000));else u.searchParams.delete("virada");history.replaceState(null,"",u);return vale?[1,Math.round(t/1000)*1000]:[0,0]})(),CAP=teste?"lembrancas-teste":"lembrancas";
 ["capsula","capsula-teste","desejo"].forEach(k=>store.del(k)); // versão anterior, que guardava desejos
 const anoLembranca=()=>anoDesejo()-1;
 function anoDesejo(){const d=new Date(agora());return d.getFullYear()+(d.getMonth()===0&&d.getDate()<8?0:1)}
