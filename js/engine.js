@@ -111,7 +111,10 @@ class Engine{
     const d=dist(a,b);if(d===0||d===1&&b.length>=7){this.ans[p.i]={v:1,ms:this.q.dur-(this.left()||0)};this.soon(40)}
     else{const perto=d===1||a.length>2&&b.includes(a)||b.length>2&&a.includes(b);this.out("priv",p.i,{t:"chute",perto,x});if(!perto){this.chutes.push({i:p.i,x});this.soon()}}}break;
   case"reage":if(p&&!this.solo&&Number.isInteger(m.e)&&C.REACOES[m.e]&&Date.now()-(p.re||0)>220){p.re=Date.now();this.conta(p.i).rea++;this.out("reage",null,{t:"reage",i:p.i,e:m.e})}break;
-  case"desejo":if(p&&!this.solo&&this.store){const c=this.capsula(),x=String(m.x||"").trim().slice(0,160);if(x)c[p.i]={n:p.n,a:p.a,x};else delete c[p.i];if(Object.keys(c).length<=80)this.store.set(this.ckey(),c);this.out("priv",p.i,{t:"desejo",x});this.soon(60)}break;
+  case"desejo":if(p&&!this.solo&&this.store){// Cada lembrança tem um código próprio. A anônima é guardada sem nome nem ligação com quem escreveu
+   const c=this.capsula(),x=String(m.x||"").trim().slice(0,160),id=m.id==null?p.i:m.id;if(id!==p.i&&(!idOk(id)||this.get(id)))break;
+   if(x&&!c[id]&&Object.keys(c).length>=250){this.out("priv",p.i,{t:"desejo",id,x,cheio:1});break}
+   if(x)c[id]=m.an?{x,an:1}:{n:p.n,a:p.a,x};else delete c[id];this.store.set(this.ckey(),c);this.out("priv",p.i,{t:"desejo",id,x});this.soon(60)}break;
   case"roleta":{const R=this.rol;if(this.phase!=="roleta"||!R||!p||this.paused)break;const dono=p.i===R.i;
    if(R.st==="escolhe"&&dono&&m.a==="escolhe"){const o=R.ops.find(o=>o.k===m.k);if(o&&!(o.k==="shot"&&p.k)){R.st="faz";R.sel=o;this.set("roleta",40000)}}
    else if(R.st==="escolhe"&&dono&&m.a==="passa")this.fimRoleta(false);

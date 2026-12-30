@@ -200,3 +200,5 @@ textarea{width:100%;font:inherit;font-size:1.1rem;padding:.75em .9em;border-radi
 .pulos{justify-content:center;gap:8px}.pulos .chip{padding:.45em .8em;font-size:.95rem}.pulos~.quadro{max-width:min(100%,calc(100dvh - 430px));min-width:220px}
 .convite .btn{width:100%;margin-top:.6em}.convite .btn.claro{background:#e6ecff;box-shadow:0 4px 0 #8fa2e0}.convite .fotosmural{margin-top:.2em;gap:10px}.convite .fotosmural .btn{width:auto}.convite [data-mural]:empty{display:none}.convite [data-mural]{margin-top:.8em}.convite .contagem{color:inherit}
 .menu .ajuda{width:min(640px,100%);max-height:100%;overflow:auto}.ajuda dl{margin:.6em 0 1em}.ajuda dt{font-weight:800;margin-top:.7em}.ajuda dd{margin:0}.ajuda .btn{width:100%;position:sticky;bottom:6px}
+.seg.claro{background:#e6ecff}.seg.claro button{color:inherit}.seg.claro button[aria-pressed=true]{background:var(--tinta);color:#fff}.inicio .como{color:#3c4a86;font-size:.95em}
+.minha1{background:#eef1ff;border-radius:14px;padding:.7em .9em;text-align:left}.minha1 p{overflow-wrap:anywhere}.minha1 small{color:#3c4a86}.minha1 .link{color:inherit;padding:.5em .8em .3em 0}

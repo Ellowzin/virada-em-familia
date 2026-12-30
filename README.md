@@ -26,7 +26,7 @@ Quem marcar **Sou criança** recebe perguntas mais fáceis no próprio celular. 
 
 O **Mural da festa** mostra na TV as fotos enviadas pelos celulares e abre sozinho 35 segundos depois do fim de cada partida, com contagem na tela, e também quando a sala fica parada. Perto da meia-noite ele espera a virada passar. O texto do convite para mandar fotos é a constante `CONVITE`, em `js/app.js`. As fotos ficam só no aparelho principal, por até um dia.
 
-Na **Cápsula do tempo**, cada pessoa escreve uma lembrança do ano que passou. As lembranças ficam guardadas só no aparelho que comanda o jogo e aparecem na tela depois da meia-noite.
+Na **Cápsula do tempo**, cada pessoa escreve até 10 lembranças do ano que passou, cada uma com o nome ou anônima. As lembranças ficam guardadas só no aparelho que comanda o jogo e aparecem na tela depois da meia-noite.
 
 Para ver a contagem da meia-noite antes da hora, abra o site com `?virada=30` no fim do endereço: a virada acontece em 30 segundos.
 
