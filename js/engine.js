@@ -1,6 +1,6 @@
 // Regras do jogo. Roda só no aparelho principal, que manda o estado para todos os celulares.
 (function(root){
-const C=typeof module!=="undefined"?require("./content.js"):{CONTENT,GAMES,ORDER,TEAMS,REACOES,TINTAS,PRENDAS,DUELOS};
+const C=typeof module!=="undefined"?require("./content.js"):{CONTENT,GAMES,ORDER,TEAMS,REACOES,FESTA,TINTAS,PRENDAS,DUELOS};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rid=()=>Math.random().toString(36).slice(2,10);
 const fotoOk=d=>typeof d==="string"&&d.length<40000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d);
@@ -24,7 +24,7 @@ class Engine{
  // out(kind,pid,obj): "state" vai para todos, "priv" só para um celular
  constructor(o){this.out=o.out;this.store=o.store;this.speed=o.speed||1;this.solo=!!o.solo;this.boss=o.boss||null;
   this.sid=rid();this.v=0;this.fotos={};this.match=rid();this.players=[];this.phase="lobby";this.mode="solo";this.nTeams=2;this.len="normal";
-  this.games=C.ORDER.slice();this.tscore=[0,0,0,0];this.until=0;this.paused=0;this.plan=[];this.gi=0;this.qi=0;this.q=null;this.res=null;this.ans={};this.taps={};this.hits=[];this.st={};this.tracos=[];this.chutes=[];this.premios=null;this.roleta=true;this.shot=true;this.rol=null;this.sorteados=[];this.duelados=[];this.antigas={};this.mural=[];this.vezes={};this.vez=0;this.passou=[];
+  this.games=C.ORDER.slice();this.tscore=[0,0,0,0];this.until=0;this.paused=0;this.plan=[];this.gi=0;this.qi=0;this.q=null;this.res=null;this.ans={};this.taps={};this.hits=[];this.st={};this.tracos=[];this.chutes=[];this.premios=null;this.roleta=true;this.shot=true;this.rol=null;this.sorteados=[];this.duelados=[];this.antigas={};this.mural=[];this.vezes={};this.vez=0;this.passou=[];this.festa=0;this.prontos=[];
   if(o.saved)this.restore(o.saved);
   this.timer=setInterval(()=>this.tick(),100);this.beat=setInterval(()=>this.push(),2000)}
  stop(){clearInterval(this.timer);clearInterval(this.beat);clearTimeout(this._p)}
@@ -53,7 +53,7 @@ class Engine{
  state(){const g=this.plan[this.gi];return{t:"state",sid:this.sid,v:++this.v,phase:this.phase,mode:this.mode,nTeams:this.nTeams,len:this.len,games:this.games,
   players:this.players.map(p=>({i:p.i,n:p.n,a:p.a,f:p.f||undefined,o:p.o||undefined,k:p.k?1:undefined,fg:this.conta(p.i).seq>=3?this.conta(p.i).seq:undefined,t:p.t,s:p.s,on:this.on(p)})),ts:this.tscore.slice(0,this.nTeams),leader:this.leader(),
   left:this.left(),paused:!!this.paused,game:g?{k:g.k,i:this.gi,of:this.plan.length,x2:this.dobro()?1:undefined}:null,roleta:this.roleta,shot:this.shot,rol:this.phase==="roleta"?this.rol:undefined,qid:this.qid(),q:this.q,
-  done:Object.keys(this.ans),taps:this.phase==="play"&&this.q&&this.q.type==="tap"?this.taps:undefined,hits:this.q&&this.q.type==="mime"?this.hits:undefined,res:this.res,dica:this.phase==="play"?this.dica():undefined,chutes:this.phase==="play"&&this.q&&(this.q.type==="draw"||this.q.type==="mime")?this.chutes.slice(-6):undefined,premios:this.phase==="end"?this.premios:undefined,semtv:this.boss&&!this.solo?1:undefined,mt:this.mt?{l:this.faltaMural(),p:this.mt.p||undefined}:undefined,desejos:this.solo?undefined:Object.keys(this.capsula()).length,mural:!this.solo&&(this.phase==="end"||this.phase==="lobby")&&this.mural.length?this.mural.map(x=>({f:x.f,n:x.n})):undefined,hall:this.phase==="end"||this.phase==="lobby"?this.hall().slice(0,8):undefined}}
+  done:Object.keys(this.ans),taps:this.phase==="play"&&this.q&&this.q.type==="tap"?this.taps:undefined,hits:this.q&&this.q.type==="mime"?this.hits:undefined,res:this.res,dica:this.phase==="play"?this.dica():undefined,chutes:this.phase==="play"&&this.q&&(this.q.type==="draw"||this.q.type==="mime")?this.chutes.slice(-6):undefined,premios:this.phase==="end"?this.premios:undefined,semtv:this.boss&&!this.solo?1:undefined,vi:this.festa||undefined,vp:this.festa==="v"?this.prontos:undefined,mt:this.mt?{l:this.faltaMural(),p:this.mt.p||undefined}:undefined,desejos:this.solo?undefined:Object.keys(this.capsula()).length,mural:!this.solo&&(this.phase==="end"||this.phase==="lobby"||this.festa==="m")&&this.mural.length?this.mural.map(x=>({f:x.f,n:x.n})):undefined,hall:this.phase==="end"||this.phase==="lobby"?this.hall().slice(0,8):undefined}}
  push(){clearTimeout(this._p);this._p=null;this._last=Date.now();this.out("state",null,this.state());if(!this.solo)this.store&&this.store.set("sala",this.save())}
  soon(ms=150){if(!this._p)this._p=setTimeout(()=>this.push(),ms)}
  set(phase,ms){this.phase=phase;this.until=ms?Date.now()+ms/this.speed:0;if(this.paused)this.pLeft=ms;
@@ -110,7 +110,7 @@ class Engine{
    if(p&&this.live(m)&&this.q.type==="draw"&&p.i!==this.q.actor&&!(p.i in this.ans)){const x=String(m.x||"").trim().slice(0,24),a=limpa(x),b=limpa(this.words[this.wi]);if(!a)break;
     const d=dist(a,b);if(d===0||d===1&&b.length>=7){this.ans[p.i]={v:1,ms:this.q.dur-(this.left()||0)};this.soon(40)}
     else{const perto=d===1||a.length>2&&b.includes(a)||b.length>2&&a.includes(b);this.out("priv",p.i,{t:"chute",perto,x});if(!perto){this.chutes.push({i:p.i,x});this.soon()}}}break;
-  case"reage":if(p&&!this.solo&&Number.isInteger(m.e)&&C.REACOES[m.e]&&Date.now()-(p.re||0)>220){p.re=Date.now();this.conta(p.i).rea++;this.out("reage",null,{t:"reage",i:p.i,e:m.e})}break;
+  case"reage":if(p&&!this.solo&&Number.isInteger(m.e)&&m.e>=0&&m.e<C.REACOES.length+C.FESTA.length&&Date.now()-(p.re||0)>220){p.re=Date.now();if(C.REACOES[m.e])this.conta(p.i).rea++;this.out("reage",null,{t:"reage",i:p.i,e:m.e})}break;
   case"desejo":if(p&&!this.solo&&this.store){// Cada lembrança tem um código próprio. A anônima é guardada sem nome nem ligação com quem escreveu
    const c=this.capsula(),x=String(m.x||"").trim().slice(0,160),id=m.id==null?p.i:m.id;if(id!==p.i&&(!idOk(id)||this.get(id)))break;
    if(x&&!c[id]&&Object.keys(c).length>=250){this.out("priv",p.i,{t:"desejo",id,x,cheio:1});break}
@@ -119,10 +119,16 @@ class Engine{
    if(R.st==="escolhe"&&dono&&m.a==="escolhe"){const o=R.ops.find(o=>o.k===m.k);if(o&&!(o.k==="shot"&&p.k)){R.st="faz";R.sel=o;this.set("roleta",40000)}}
    else if(R.st==="escolhe"&&dono&&m.a==="passa")this.fimRoleta(false);
    else if(R.st==="faz"&&(dono||p.i===this.leader())&&(m.a==="fiz"||m.a==="passa"))this.fimRoleta(m.a==="fiz");break}
-  case"ctl":if(m.i!==this.leader())break;
+  case"volta":if(p&&this.festa==="v"&&!this.prontos.includes(p.i)){this.prontos.push(p.i);this.push()}break;
+  case"ctl":if(m.i!==this.leader()||this.festa)break;
     if(m.cmd==="start"&&this.phase==="lobby")this.start();
     else if(m.cmd==="next"&&m.q===this.qid()+this.phase&&["reveal","score","intro"].includes(this.phase))this.next();
     else if(m.cmd==="lobby"&&this.phase==="end")this.lobby();break}}
+ // Depois da virada: a pergunta interrompida recomeça do zero, com o tempo cheio
+ retoma(){this.festa=0;this.prontos=[];if(!this.paused||this.phase==="lobby"||this.phase==="end")return this.pause(false);
+  if(this.phase==="play"&&this.q){this.paused=0;this.auto=0;return this.hits.length?this.next():this.intro(this.qi)}
+  this.pause(false);if(this.phase==="roleta"&&this.rol.st!=="fim"&&this.rol.st!=="gira")this.set("roleta",this.rol.st==="faz"?40000:25000)}
+ encerra(){this.festa=0;this.prontos=[];this.paused=0;this.auto=0;this.finish()}
  passaVez(){const q=this.q,qs=this.plan[this.gi].qs;this.passou.push(q.actor);
   const l=this.online().filter(p=>!this.passou.includes(p.i)&&(this.mode!=="teams"||p.t===q.team)),sem=l.filter(p=>!qs.slice(this.qi+1).some(x=>x.actor===p.i)),n=shuffle(sem.length?sem:l)[0];
   if(!n){this.todos=true;return this.next()}
@@ -162,7 +168,7 @@ class Engine{
  // Perguntas da família e fotos antigas sempre entram. Os outros jogos se revezam entre as partidas
  sorteio(){const l=this.available(),n=this.limite||LIMITE[this.len]||8;if(l.length<=n)return l;const peso=k=>k==="familia"||k==="foto"?-1:this.vezes[k]||0;
   const s=shuffle(l).sort((a,b)=>peso(a)-peso(b)).slice(0,n);s.forEach(k=>{this.vezes[k]=(this.vezes[k]||0)+1});return l.filter(k=>s.includes(k))}
- start(){const on=this.online();if(!on.length)return;const L=COUNT[this.len]||COUNT.normal;
+ start(){const on=this.online();if(!on.length||this.festa)return;const L=COUNT[this.len]||COUNT.normal;
   if(this.mode==="teams")for(let t=0;t<this.nTeams;t++)if(!on.some(p=>p.t===t)){on.forEach((p,k)=>p.t=k%this.nTeams);break}
   this.match=rid();this.players.forEach(p=>p.s=0);this.tscore=[0,0,0,0];this.st={};this.premios=null;this.rol=null;this.sorteados=[];this.duelados=[];this.gi=0;this.qi=-1;
   const ks=on.some(p=>p.k),kid=(k,qs)=>{if(!ks)return qs;const b=this.pick("k"+k,C.CONTENT["k"+k],qs.length);qs.forEach((q,j)=>q.kid=k==="vf"?this.vf(b[j]):this.choice(k,b[j]));return qs};

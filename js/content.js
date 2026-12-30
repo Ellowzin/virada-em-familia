@@ -349,5 +349,7 @@ const DUELOS={reflexo:{e:"🚦",n:"Reflexo",how:"Espere a tela ficar verde e toq
 const TEAMS=[{n:"Time Champanhe",e:"🍾",c:"#ffc93c"},{n:"Time Romã",e:"❤️",c:"#ff6b6b"},{n:"Time Lentilha",e:"🍀",c:"#3ddc97"},{n:"Time Ondas",e:"🌊",c:"#5cc8ff"}];
 const AVATARS=["🎉","🍾","🎆","🥳","😎","👑","🦁","🐼","🦊","🐸","🦄","🐙","🐶","🐱","🐢","🦜","🍉","🍍","🍇","🍓","⚽","🎸","🚀","🌵"];
 const REACOES=["😂","👏","😱","🔥","❤️"];
+// Reações da contagem da virada
+const FESTA=["🍾","🥂","🍹","🍺","🤩","🎉","🎆","❤️"];
 const TINTAS=["#111a45","#e63946","#f4a300","#2a9d5c","#2f6fed","#8d5a3a","#ffffff"];
-if(typeof module!=="undefined")module.exports={CONTENT,GAMES,ORDER,TEAMS,AVATARS,REACOES,TINTAS,PRENDAS,DUELOS};
+if(typeof module!=="undefined")module.exports={CONTENT,GAMES,ORDER,TEAMS,AVATARS,REACOES,FESTA,TINTAS,PRENDAS,DUELOS};

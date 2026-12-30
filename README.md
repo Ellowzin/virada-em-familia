@@ -28,7 +28,9 @@ O **Mural da festa** mostra na TV as fotos enviadas pelos celulares e abre sozin
 
 Na **Cápsula do tempo**, cada pessoa escreve até 10 lembranças do ano que passou, cada uma com o nome ou anônima. As lembranças ficam guardadas só no aparelho que comanda o jogo e aparecem na tela depois da meia-noite.
 
-Para ver a contagem da meia-noite antes da hora, abra o site com `?virada=30` no fim do endereço: a virada acontece em 30 segundos.
+No último minuto do ano, o jogo trava e todos os aparelhos mostram a contagem. Os celulares mandam reações para a tela. Depois da meia-noite, quem comanda abre a cápsula do tempo e as fotos, e cada pessoa escolhe entre voltar à partida ou sair.
+
+Para testar antes da hora, abra o site com `?virada=180` no fim do endereço, em todos os aparelhos: a virada acontece em 180 segundos.
 
 ## Como funciona
 

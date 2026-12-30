@@ -14,10 +14,11 @@ let pid=store.get("pid");if(!pid){pid="p"+[...crypto.getRandomValues(new Uint32A
 let me=store.get("eu")||{n:"",a:AVATARS[Math.floor(Math.random()*AVATARS.length)]};
 
 if(me.a&&!AVATARS.includes(me.a))me.a=AVATARS[0];
+let desvio=0;const agora=()=>Date.now()+desvio;
 const teste=new URLSearchParams(location.search).get("virada"),t0=Date.now()+(+teste||0)*1000,CAP=teste?"lembrancas-teste":"lembrancas";
 ["capsula","capsula-teste","desejo"].forEach(k=>store.del(k)); // versão anterior, que guardava desejos
 const anoLembranca=()=>anoDesejo()-1;
-function anoDesejo(){const d=new Date();return d.getFullYear()+(d.getMonth()===0&&d.getDate()<8?0:1)}
+function anoDesejo(){const d=new Date(agora());return d.getFullYear()+(d.getMonth()===0&&d.getDate()<8?0:1)}
 let engine=null,net=null,S=null,role="home",code=null,key="",lastState=0,deadline=0,frozen=null,overlay=false,mine={},priv=null,loops=[];
 // ---- utilidades de sessão
 function reset(){if(engine)engine.stop();if(net)net.close();loops.forEach(clearInterval);loops=[];engine=net=S=null;key="";mine={};priv=null;overlay=false;aviso.textContent="";Sound.play(null);Fogos.rate(0);fechaMural();fechaMenu();document.body.className="";delete document.body.dataset.fase;if("speechSynthesis"in window)speechSynthesis.cancel();barra.replaceChildren()}
@@ -58,7 +59,7 @@ function pintaFotos(){document.querySelectorAll("[data-foto]").forEach(c=>{const
 const fogo=p=>p.fg?h("span",{class:"fogo",title:p.fg+" acertos seguidos"}," 🔥"+p.fg):null;
 function pessoa(p,at){return h("span",{class:"pessoa"+(p.on?"":" off"),style:cor(p),...at},av(p),h("span",{},p.n,fogo(p)))}
 function qr(c){const q=qrcode(0,"M");q.addData(link(c));q.make();const d=h("div",{role:"img","aria-label":"QR Code para entrar na sala"});d.innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true}).replace("xMinYMin","xMidYMid");return d}
-function ate(){const n=new Date(),y=n.getFullYear()+1,ms=alvo()-n;if(ms>6*864e5)return n.getMonth()===0&&n.getDate()<8?`Feliz ${n.getFullYear()}!`:"";const s=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(s/86400),z=x=>String(x).padStart(2,"0");
+function ate(){const n=new Date(agora()),y=n.getFullYear()+1,ms=alvo()-n;if(ms>6*864e5)return n.getMonth()===0&&n.getDate()<8?`Feliz ${n.getFullYear()}!`:"";const s=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(s/86400),z=x=>String(x).padStart(2,"0");
  return `Faltam ${d?d+(d>1?" dias e ":" dia e "):""}${z(Math.floor(s/3600)%24)}:${z(Math.floor(s/60)%60)}:${z(s%60)} para ${y}`}
 
 // ---- início
@@ -123,13 +124,13 @@ function onState(s){if(S&&s.sid===S.sid&&s.v<=S.v)return;const old=S;S=s;lastSta
  if(novo){if(s.phase==="play")mine={q:s.qid};if(s.phase==="play"&&s.q&&s.q.type==="mime"&&priv&&priv.q!==s.qid)priv=null;if(s.phase==="play"&&s.q&&s.q.de){avisa(P(s.q.de).n+" passou a vez para "+(s.q.actor===pid&&role==="cel"?"você!":P(s.q.actor).n));if(s.q.actor===pid&&navigator.vibrate)navigator.vibrate([80,60,80])}}
  if(["desejo","antiga"].includes(overlay)&&["intro","play"].includes(s.phase))overlay=false;
  if(old&&old.players.length!==s.players.length){ocioso=Date.now();if(mural.auto&&role==="tv")fechaMural()}if(s.mt)mural.ate=performance.now()+s.mt.l;
- if(!["lobby","end"].includes(s.phase))fechaMural();if(novo)fechaMenu();
+ if(!["lobby","end"].includes(s.phase)&&s.vi!=="m")fechaMural();if(novo)fechaMenu();
  mostraReac();document.body.dataset.fase=s.phase;if(overlay)return;
  if(novo){key=k;sons(old);bar();(role==="tv"?telaTV:telaCel)()}else(role==="tv"?patchTV:patchCel)(old)}
 const ROTAS={state:o=>onState(o),priv:o=>onPriv(o),foto:o=>onFoto(o),traco:o=>onTraco(o),reage:o=>onReage(o),chute:o=>onChute(o),desejo:o=>onDesejo(o),muralok:o=>muralOk(o)};
 function rota(o){if(Object.prototype.hasOwnProperty.call(ROTAS,o.t))ROTAS[o.t](o)}
 function onPriv(p){priv=p;mine.lock=false;if(S&&S.phase==="play"&&!overlay)patchCel()}
-function sons(old){const s=S,main=!!engine;
+function sons(old){if(S.vi)return;const s=S,main=!!engine;
  if(main){Sound.play(["lobby","intro","score","roleta"].includes(s.phase)?"festa":s.phase==="end"?"final":s.phase==="play"?s.q&&s.q.sing?null:(s.q&&["mime","draw"].includes(s.q.type)?"festa":"tensao"):null);
   Fogos.rate(s.phase==="end"?1.6:s.phase==="lobby"?.45:s.phase==="score"?.5:0)}
  if(s.phase==="intro")main&&Sound.fx("intro");
@@ -145,7 +146,7 @@ let ticSeg=0;
 
 // ---- barra de controles
 function bar(){const b=[],bt=(i,l,f)=>h("button",{"aria-label":l,title:l,onclick:f},i);
- if(engine&&!["home"].includes(role)){if(S&&["intro","play","reveal","score","roleta","podio"].includes(S.phase)){b.push(bt(engine.paused?"▶️":"⏸️",engine.paused?"Continuar":"Pausar",()=>{engine.pause(!engine.paused);if(engine.paused)cala();bar()}));if(!engine.solo)b.push(bt("⏭️","Avançar",()=>{if(!engine.paused)engine.next()}))}
+ if(engine&&!["home"].includes(role)){if(S&&!engine.festa&&["intro","play","reveal","score","roleta","podio"].includes(S.phase)){b.push(bt(engine.paused?"▶️":"⏸️",engine.paused?"Continuar":"Pausar",()=>{engine.pause(!engine.paused);if(engine.paused)cala();bar()}));if(!engine.solo)b.push(bt("⏭️","Avançar",()=>{if(!engine.paused)engine.next()}))}
   b.push(bt(Sound.music?"🎵":"🚫","Ligar ou desligar a música",()=>{Sound.toggleMusic();bar()}))}
  if(engine&&"speechSynthesis"in window)b.push(bt(narrador?"🗣️":"🤐",narrador?"Desligar o narrador":"Ligar o narrador",()=>{narrador=!narrador;localStorage.setItem("vf-narrador",narrador?"1":"0");if(!narrador)cala();else if(!voz())avisa("Este aparelho não tem voz em português.");else fala("Narrador ligado!");bar()}));
  b.push(bt(Sound.on?"🔊":"🔇","Ligar ou desligar o som",()=>{Sound.toggle();bar()}));
@@ -373,7 +374,7 @@ REACOES.forEach((e,k)=>reac.append(h("button",{"aria-label":"Reagir com "+e,oncl
 function mostraReac(){const s=S,q=s&&s.q,ok=role==="cel"&&s&&eu()&&!(engine&&engine.solo);document.body.classList.toggle("reage",!!ok);
  const ocupado=ok&&s.phase==="play"&&q&&(q.type==="tap"||q.type==="clock"||q.type==="mime"&&q.actor===pid||q.type==="draw"&&!s.done.includes(pid)||q.type==="choice"&&mine.v==null);reac.hidden=!ok||!!ocupado||!!overlay}
 function voa(e,p){if(flutua.children.length>36)flutua.firstChild.remove();const x=role==="tv"&&S&&S.phase==="lobby"?40+Math.random()*50:6+Math.random()*84,el=h("div",{class:"voa",style:`left:${x}%;--d:${(Math.random()*8-4).toFixed(1)}vw`},h("span",{class:"emo"},e),p&&h("span",{class:"quem"},av(p),h("span",{},p.n)));flutua.append(el);setTimeout(()=>el.remove(),3400)}
-function onReage(m){if(!S||!REACOES[m.e])return;voa(REACOES[m.e],P(m.i));if(engine&&Date.now()-ultSom>140){ultSom=Date.now();Sound.fx("bolha")}}
+function onReage(m){const k=m.e-REACOES.length,e=REACOES[m.e]||FESTA[k];if(!S||!e)return;voa(e,P(m.i));if(e==="🎉")Fogos.confete(40);if(e==="🎆"||e==="🍾")Fogos.boom();if(engine&&Date.now()-ultSom>140){ultSom=Date.now();Sound.fx(k<0?"bolha":SOMFESTA[k])}}
 
 // ---- desenho
 let quadro={q:null,s:[],v:new Set()};
@@ -438,24 +439,24 @@ const GUARDA=7*864e5;
 const cofre=(()=>{let p=null;const db=()=>p||(p=new Promise((ok,no)=>{const q=indexedDB.open("virada-mural",1);q.onupgradeneeded=()=>q.result.createObjectStore("fotos",{keyPath:"f"});q.onsuccess=()=>ok(q.result);q.onerror=no}));
  const faz=(modo,f)=>db().then(d=>new Promise((ok,no)=>{const t=d.transaction("fotos",modo),q=f(t.objectStore("fotos"));t.oncomplete=()=>ok(q.result);t.onerror=no})).catch(()=>null);
  return{poe:x=>faz("readwrite",s=>s.put({f:x.f,d:x.d,n:x.n,i:x.i,at:Date.now()})),tira:f=>faz("readwrite",s=>s.delete(f)),todos:()=>faz("readonly",s=>s.getAll()).then(l=>{const v=(l||[]).filter(x=>Date.now()-x.at<GUARDA);(l||[]).forEach(x=>{if(!v.includes(x))cofre.tira(x.f)});return v.sort((a,b)=>a.at-b.at)})}})();
-const mural={el:null,auto:false,t:0,k:0,ate:0,fim:"",volta:false,vazio:false,convite:false,em:0,prox:null};let ocioso=Date.now(),filaMural=[],enviando=null;
+const mural={el:null,auto:false,t:0,k:0,ate:0,fim:"",volta:false,vazio:false,convite:false,em:0,prox:null,depois:null};let ocioso=Date.now(),filaMural=[],enviando=null;
 const mandaFotos=async l=>{for(const f of l.slice(0,10))try{filaMural.push({f:novoId(),d:await reduz(f,900,140000),n:0})}catch(e){avisa("Não consegui abrir uma das fotos.")}mandaMural()},arqMural=arquivo("arqMural",mandaFotos,{multiple:true}),camMural=arquivo("camMural",mandaFotos,{capture:"environment"});document.body.append(arqMural,camMural);
 // Manda uma foto por vez e repete até a tela principal confirmar
 function mandaMural(){if(enviando)return;const x=filaMural[0];if(!x)return;const vai=()=>{if(!filaMural.length||!S){clearInterval(enviando);enviando=null;return}const x=filaMural[0];if(++x.n>8){filaMural.shift();avisa("Uma foto não chegou. Tente mandar de novo.");return}send({t:"mural",f:x.f,d:x.d})};enviando=setInterval(vai,6000);avisa(filaMural.length>1?`Enviando ${filaMural.length} fotos…`:"Enviando a foto…");vai()}
 function muralOk(m){if(!filaMural[0]||filaMural[0].f!==m.f)return;filaMural.shift();clearInterval(enviando);enviando=null;if(m.cheio){filaMural=[];return avisa("O mural já tem muitas fotos suas.")}if(filaMural.length)setTimeout(mandaMural,300);else avisa("📸 Foto no mural!")}
 ["pointerdown","keydown","pointermove"].forEach(e=>addEventListener(e,()=>{ocioso=Date.now()},{passive:true}));
 function fechaMural(){clearInterval(mural.t);if(mural.el)mural.el.remove();mural.el=null;mural.auto=false;ocioso=Date.now()}
-function abreMural(auto){const tela=role==="tv";if(!S||!S.mural&&!tela)return;fechaMural();mural.auto=!!auto;mural.k=-1;if(S.phase==="end")mural.fim=S.qid;let atual=null,sure=false;const foto=h("div",{class:"mfoto"}),ap=h("button",{class:"link",onclick:()=>{if(!sure){sure=true;ap.textContent="Toque de novo para apagar";return}engine.tiraMural(atual);cofre.tira(atual);prox()}},"Apagar esta foto");
+function abreMural(auto){const tela=role==="tv";if(!S||!S.mural&&!tela)return;fechaMural();mural.depois=null;mural.auto=!!auto;mural.k=-1;if(S.phase==="end")mural.fim=S.qid;let atual=null,sure=false;const foto=h("div",{class:"mfoto"}),ap=h("button",{class:"link",onclick:()=>{if(!sure){sure=true;ap.textContent="Toque de novo para apagar";return}engine.tiraMural(atual);cofre.tira(atual);prox()}},"Apagar esta foto");
  const prox=()=>{sure=false;ap.textContent="Apagar esta foto";const l=S&&S.mural||[];if(!l.length&&!tela)return fechaMural();const pr=l.filter(x=>fotos[x.f]);mural.vazio=!l.length;
   // Na tela principal, o convite abre o mural e volta a cada rodada de fotos
   if(tela&&(!l.length||pr.length&&mural.k+1>=(mural.k<0?0:pr.length))&&!mural.convite){mural.convite=true;mural.k=-1;ap.hidden=true;mural.em=Date.now();foto.replaceChildren(convite());return}
   if(!l.length)return;mural.convite=false;ap.hidden=false;if(!pr.length){cuidaFotos();foto.replaceChildren(h("p",{},"Buscando as fotos…"));return}mural.k=(mural.k+1)%pr.length;const x=pr[mural.k];atual=x.f;foto.replaceChildren(h("figure",{class:"polaroid",style:`--g:${[-2.5,1.5,-1,2.5][mural.k%4]}deg`},h("img",{src:fotos[x.f],alt:"Foto enviada por "+x.n}),h("figcaption",{},x.n)))};
  const convite=()=>h("div",{class:"papel convite tela"},h("div",{class:"emoji"},"📸"),h("h2",{},CONVITE[0]),h("p",{},CONVITE[1]),h("p",{},CONVITE[2]),h("ol",{},["Leia o QR Code com a câmera do celular","Toque em “Tirar foto” ou “Da galeria”","Pronto! Ela aparece aqui com o seu nome"].map(x=>h("li",{},x))));
- mural.convite=false;mural.prox=()=>{prox();gira()};const gira=()=>{clearInterval(mural.t);mural.t=setInterval(()=>{if(!mural.convite||Date.now()-mural.em>11000)prox()},6500)};
- mural.el=h("div",{id:"mural"},foto,h("div",{class:"mlado col"},h("h2",{},"Mural da festa"),role==="tv"&&h("div",{class:"qr"},qr(code),h("div",{class:"codigo"},code)),role==="tv"&&h("p",{},"Leia o QR Code e mande a sua foto pelo celular."),h("div",{class:"row"},h("button",{class:"btn",onclick:fechaMural},S.phase==="lobby"?"Voltar à sala":"Voltar"),h("button",{class:"btn claro",onclick:()=>{prox();gira()}},"Próxima"),engine&&ap)));
+ mural.convite=!!(S.vi&&S.mural);mural.prox=()=>{prox();gira()};const gira=()=>{clearInterval(mural.t);mural.t=setInterval(()=>{if(!mural.convite||Date.now()-mural.em>11000)prox()},6500)};
+ mural.el=h("div",{id:"mural"},foto,h("div",{class:"mlado col"},h("h2",{},"Mural da festa"),role==="tv"&&h("div",{class:"qr"},qr(code),h("div",{class:"codigo"},code)),role==="tv"&&h("p",{},"Leia o QR Code e mande a sua foto pelo celular."),h("div",{class:"row"},h("button",{class:"btn",onclick:()=>{const f=mural.depois;mural.depois=null;fechaMural();if(f)f()}},S.vi?"Continuar":S.phase==="lobby"?"Voltar à sala":"Voltar"),h("button",{class:"btn claro",onclick:()=>{prox();gira()}},"Próxima"),engine&&ap)));
  document.body.append(mural.el);prox();gira()}
 // O mural espera a virada: do último minuto do ano até a festa da meia-noite sair da tela
-const pertoVirada=()=>{const d=ZERO-Date.now();return vs!=="fora"&&d<6e4&&d>-4e4};
+const pertoVirada=()=>{const d=ZERO-agora();return!!fv.modo||d>0&&d<TRAVA*1000||!!(engine&&engine.festa)||!!(S&&S.vi)};
 // Contagem para o mural, na última tela da partida
 const contaMural=()=>h("div",{class:"mconta","data-mt":1,role:"status"});
 function pintaConta(){const b=app.querySelector("[data-mt]");if(!b||!S.mt)return;const l=Math.ceil(Math.max(0,mural.ate-performance.now())/1000),naTV=role==="cel"&&!S.semtv,ja=mural.fim===S.qid;
@@ -472,7 +473,7 @@ setInterval(()=>{if(!S||role==="home")return;const fim=S.phase==="end",auto=role
 
 // ---- cápsula do tempo
 function volta(){overlay=false;key="";if(engine)engine.push();else if(S){key=chave(S);telaCel()}mostraReac()}
-const capAberta=()=>teste?Date.now()>=t0:new Date().getFullYear()>=(store.get("capsula-ano")||anoDesejo());
+const capAberta=()=>teste?Date.now()>=t0:new Date(agora()).getFullYear()>=(store.get("capsula-ano")||anoDesejo());
 // Lembranças escritas neste celular. A da versão antiga, que era uma só, entra na lista
 let minhas=store.get("minhas-lembrancas")||[];{const v=store.get("lembranca");if(v&&!minhas.length)minhas=[{id:pid,x:v,ok:1}];store.del("lembranca");guardaMinhas()}
 function guardaMinhas(){store.set("minhas-lembrancas",minhas)}
@@ -491,29 +492,80 @@ function desejo(){overlay="desejo";mostraReac();let an=0,ed=null;const t=h("text
 function onDesejo(m){const id=m.id||pid,o=minhas.find(x=>x.id===id);if(o&&(m.x||"")!==o.x)return;clearInterval(envios[id]);aviso.textContent="";
  if(m.cheio){minhas=minhas.filter(x=>x!==o);avisa("A cápsula está cheia. Esta não coube.")}else{if(o)o.ok=1;avisa(m.x?"🔒 Lembrança guardada":"Lembrança apagada")}
  guardaMinhas();if(overlay==="desejo"&&pintaMinhas)pintaMinhas()}
-function capsula(back){overlay="capsula";mostraReac();const l=Object.values(store.get(CAP)||{}).map(d=>[Math.random(),d]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);const bv=()=>h("button",{class:"btn claro",onclick:()=>{overlay=false;back()}},"Voltar");
+function capsula(back){overlay="capsula";mostraReac();const l=Object.values(store.get(CAP)||{}).map(d=>[Math.random(),d]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);const segue=back===verFotos,bv=()=>h("button",{class:segue?"btn":"btn claro",onclick:()=>{overlay=false;back()}},segue?"Continuar":"Voltar");
  if(!l.length||!capAberta())return show(h("div",{class:"col centro inicio"},h("div",{class:"emoji"},"🔒"),h("h2",{},"Cápsula do tempo"),h("p",{style:"font-size:1.15em"},l.length?`${l.length===1?"1 lembrança guardada":l.length+" lembranças guardadas"} neste aparelho. A cápsula abre na virada para ${store.get("capsula-ano")||anoDesejo()}.`:"Ainda não há lembranças neste aparelho. Na sala e no fim da partida, cada pessoa escreve as suas no celular."),bv()));
  let k=0,sure=false;const uma=()=>{if(k>=l.length){show(h("div",{class:"papel col inicio"},h("h2",{},"Lembranças de "+((store.get("capsula-ano")||anoDesejo())-1)),l.map(d=>h("p",{},h("strong",{},autor(d)+": "),d.x)),h("button",{class:"btn",onclick:()=>{k=0;uma()}},"Ver de novo"),h("button",{class:"link",style:"color:inherit",onclick:e=>{if(!sure){sure=true;e.target.textContent="Toque de novo para apagar todas as lembranças"}else{store.del(CAP);overlay=false;back()}}},"Apagar as lembranças"),bv()));return}
   const d=l[k];Fogos.boom(.2);Fogos.boom(.8);Sound.fx("entrou");show(h("div",{class:"col centro meio carta"},h("div",{class:"papel"},h("p",{class:"dx"},d.x),h("strong",{},autor(d))),h("button",{class:"btn",onclick:()=>{k++;uma()}},k+1<l.length?`Próxima lembrança (${k+1} de ${l.length})`:"Ver todas juntas"),h("button",{class:"link",onclick:()=>{overlay=false;back()}},"Voltar")))};uma()}
 
-// ---- contagem da meia-noite, em todos os aparelhos ao mesmo tempo
-function alvo(){return teste?new Date(t0):new Date(new Date().getFullYear()+1,0,1)}
-const ANO=new Date().getFullYear()+1,ZERO=alvo().getTime();let vs=null;
+// ---- virada: no último minuto do ano, o jogo trava e todos os aparelhos mostram a contagem
+const TRAVA=+new URLSearchParams(location.search).get("trava")||60;
+let ZERO=0,ANO=0;
+function alvo(){return teste?new Date(t0):new Date(new Date(agora()).getFullYear()+1,0,1)}
+function marcaAno(){ZERO=alvo().getTime();ANO=new Date(agora()).getFullYear()+1}
+marcaAno();
+// Se o relógio do aparelho estiver errado, usa a hora do servidor do site. Assim, a contagem é igual em todos
+async function acertaRelogio(){if(teste)return;try{let m=null;for(let i=0;i<3;i++){const a=Date.now(),r=await fetch("index.html?h="+a,{method:"HEAD",cache:"no-store"}),b=Date.now(),d=Date.parse(r.headers.get("date"))+500-(a+b)/2;if(r.ok&&!isNaN(d)&&(!m||b-a<m[0]))m=[b-a,d]}
+ if(!m||fv.modo)return;desvio=Math.abs(m[1])>1500?Math.round(m[1]):0;if(Math.abs(ZERO-agora())>18e4)marcaAno()}catch(e){}}
+// modo: conta, fim (Feliz Ano Novo), c (cápsula aberta), m (mural aberto) e v (voltar à partida ou sair)
+const fv={modo:null,k:"",r:null,host:undefined,conta:false,visto:false,fora:false,sair:false,quer:0,mur:false,fogo:0,todos:0};
+const partida=()=>!!S&&!["lobby","end"].includes(S.phase);
+function modoVirada(r){if(r>TRAVA)return null;if(r>0)return"conta";
+ if(engine)return fv.host===undefined?(r>-40||fv.conta?"fim":null):fv.host;
+ const vi=S&&S.vi;if(vi)fv.visto=true;
+ if(vi==="m"&&S.semtv)return null;
+ if(fv.fora&&!(vi==="v"&&partida()))return null;
+ if(vi)return vi===1?"fim":vi;
+ return fv.visto||r<=(fv.conta?-180:-40)?null:"fim"}
+const SOMFESTA=["rolha","tim","gole","tim","brilho","prato","fogos","bolha"];
+const reacFesta=()=>role==="cel"&&S&&eu()&&!(engine&&engine.solo)&&h("div",{class:"festareac",role:"group","aria-label":"Mandar uma reação"},FESTA.map((e,k)=>h("button",{"aria-label":"Mandar "+e,onclick:ev=>{const b=ev.currentTarget;b.classList.remove("pula");void b.offsetWidth;b.classList.add("pula");send({t:"reage",e:REACOES.length+k});if(!S.semtv)voa(e,null);if(!engine)Sound.fx(SOMFESTA[k])}},e)));
+const FRASES=["Peguem as taças!","Chamem todo mundo para perto!","Celulares na mão para mandar as reações!","Pensem no melhor momento do ano!","Preparem o abraço!"];
+function telaVirada(m,r){const cx=(...k)=>virada.replaceChildren(...k.flat(3).filter(Boolean)),onde=S&&S.semtv?"no celular que comanda o jogo":"na tela principal",B=(t,f,c="btn claro")=>h("button",{class:c,onclick:f},t);
+ if(m==="conta")return cx(h("p",{class:"vt"},`Contagem para ${ANO}`),h("div",{class:"num","data-vnum":1},r),h("p",{class:"vf","data-vfrase":1}),reacFesta());
+ if(m==="fim"){const sala=engine&&!engine.solo,le=sala&&Object.keys(engine.capsula()).length>0,fo=sala&&engine.mural.length>0;
+  return cx(h("h1",{},`Feliz ${ANO}!`),h("p",{class:"vf"},"Abracem todo mundo."+(partida()?" O jogo espera.":"")),reacFesta(),
+   engine?r<=-8&&[le?B("💌 Abrir a cápsula do tempo",abreCapsula,"btn"):fo&&B("🖼️ Ver as fotos do mural",verFotos,"btn"),B("Voltar ao jogo",escolheVolta,le||fo?"btn claro":"btn")]:
+   S&&S.vi&&Date.now()-lastState<15000?(partida()?h("p",{},`Já já tem mais ${onde}.`):B("Voltar ao jogo",dispensa)):B(role==="home"?"Fechar":"Voltar ao jogo",dispensa))}
+ if(m==="c"||m==="m")return cx(h("div",{class:"emoji"},m==="c"?"💌":"🖼️"),h("h2",{},m==="c"?"A cápsula do tempo está aberta!":"As fotos da festa estão passando!"),h("p",{class:"vf"},`Olhe ${onde}.`),reacFesta(),!partida()&&B("Voltar ao jogo",dispensa));
+ // Voltar à partida ou sair
+ const on=S.players.filter(p=>p.on),vp=S.vp||[],ja=vp.includes(pid)||!!fv.quer,quem=()=>[h("p",{class:"vf"},`${on.filter(p=>vp.includes(p.i)).length} de ${on.length} ${on.length===1?"pessoa pronta":"pessoas prontas"}`),h("div",{class:"gente"},on.map(p=>{const e=pessoa({...p,on:1});e.append(h("span",{},vp.includes(p.i)?"✅":"⏳"));return e}))];
+ if(fv.sair)return cx(h("div",{class:"papel col centro"},h("h2",{},"Tem certeza?"),h("p",{},engine?"Você vai encerrar, para todo mundo, a partida que já estava em andamento. O placar final aparece com os pontos de agora.":"Você vai sair da partida que já estava em andamento e perder os seus pontos."),B(engine?"Não, continuar a partida":"Não, quero continuar",()=>{fv.sair=false;tique()},"btn"),B(engine?"Sim, encerrar para todos":"Sim, sair da partida",sairDaPartida,"link escuro")));
+ cx(h("h2",{},"A partida ainda está em andamento"),h("p",{class:"vf"},"Vamos continuar de onde paramos? Os pontos estão guardados."),
+  role==="cel"&&!ja&&B("▶️ Voltar à partida",()=>{fv.quer=1;tique()},"btn"),(role==="tv"||ja)&&quem(),
+  role==="tv"&&h("p",{},"Cada um escolhe no celular. A partida volta quando todos estiverem prontos."),role==="cel"&&ja&&!engine&&h("p",{},"Pronto! A partida volta quando todos escolherem."),
+  engine&&(role==="tv"||ja)&&B("▶️ Continuar agora, sem esperar",()=>acabaFesta(()=>engine.retoma()),"btn"),B(engine?"Encerrar a partida":"Sair da partida",()=>{fv.sair=true;tique()},"link"))}
+function dispensa(){fv.fora=true;tique()}
+function marcaFesta(v){if(engine&&engine.festa!==v){engine.festa=v;engine.prontos=[];engine.push();bar()}}
+function abreCapsula(){fv.host=null;marcaFesta("c");tique();capsula(verFotos)}
+function verFotos(){overlay=false;fv.host=null;mural.volta=false;marcaFesta("m");tique();if(!S.mural)return escolheVolta();abreMural();mural.depois=escolheVolta;fv.mur=true}
+function escolheVolta(){fv.mur=false;if(partida()&&!engine.solo){fv.host="v";fv.quer=0;fv.sair=false;marcaFesta("v");tique()}else acabaFesta(()=>engine.retoma())}
+function acabaFesta(f){fv.host=null;fv.sair=false;f();key="";engine.push();tique();bar()}
+function sairDaPartida(){if(engine)return acabaFesta(()=>engine.encerra());fv.fora=true;fv.sair=false;send({t:"bye"});virada.replaceChildren();setTimeout(()=>{home();tique()},150)}
 const relo=$("#relogio");
-setInterval(()=>{relo.hidden=role!=="tv"||!ate();if(!relo.hidden){relo.textContent=ate();relo.classList.toggle("perto",ZERO-Date.now()<36e5&&ZERO>Date.now())}const d=app.querySelector("[data-ate]");if(d)d.textContent=ate();const r=Math.ceil((ZERO-Date.now())/1000);
- if(r<=10&&r>-40&&vs!=="fora"){if(vs===null){virada.hidden=false;if(mural.el){fechaMural();mural.volta=true}document.documentElement.classList.add("virando");if(engine&&!engine.paused&&S&&S.phase!=="lobby"&&S.phase!=="end"){engine.pause(true);vs="p";bar()}else vs="s";Sound.play(null)}
-  // Partida começada bem na hora da contagem também espera
-  if(vs==="s"&&engine&&!engine.paused&&S&&S.phase!=="lobby"&&S.phase!=="end"){engine.pause(true);vs="p";bar()}
-  if(r>0){if(virada._r!==r){virada._r=r;virada.replaceChildren(h("div",{class:"num"},r));Sound.fx("tic")}}
-  else if(virada._r!=="f"){virada._r="f";Fogos.rate(3);Sound.play("final");virada.style.background="#0b154680";virada.replaceChildren(h("h1",{},`Feliz ${ANO}!`),h("p",{style:"font-size:1.4rem"},"Abracem todo mundo. O jogo espera."),engine&&!engine.solo&&Object.keys(engine.capsula()).length>0&&h("button",{class:"btn claro",onclick:()=>{const p=vs==="p";vs="s";fecha();capsula(()=>{if(p&&engine)engine.pause(false);volta()})}},"💌 Abrir a cápsula do tempo"),h("button",{class:"btn",onclick:fecha},role==="home"?"Fechar":"Voltar ao jogo"))}else if(r%2===0)Sound.fx("fogos")}
- else if(r<=-40&&(vs==="p"||vs==="s"))fecha()},200);
+function tique(){relo.hidden=role!=="tv"||!ate();if(!relo.hidden){relo.textContent=ate();relo.classList.toggle("perto",ZERO-agora()<36e5&&ZERO>agora())}const d=app.querySelector("[data-ate]");if(d)d.textContent=ate();
+ const r=Math.ceil((ZERO-agora())/1000),m=modoVirada(r),ant=fv.modo,main=!!engine;fv.modo=m;
+ if(m==="conta"||m==="fim"){if(m==="conta")fv.conta=true;if(mural.el){fechaMural();mural.volta=true}fechaMenu();if(main){marcaFesta(1);if(partida()&&!engine.paused){engine.pause(true);bar()}}}
+ if(!main&&S){if(S.vi!=="v"){fv.quer=0;fv.sair=false}else if(fv.quer&&!(S.vp||[]).includes(pid)&&Date.now()-fv.quer>1500){fv.quer=Date.now();send({t:"volta"})}
+  if(S.semtv&&S.vi==="m"){if(!fv.mur&&S.mural){fv.mur=true;abreMural(true)}}else if(fv.mur){fv.mur=false;fechaMural()}}
+ if(main){if(fv.host!==undefined)fv.fora=true;if(fv.mur&&!mural.el&&engine.festa==="m"){escolheVolta();return}}else if(fv.host==="v")fv.host=null;
+ if(main&&m==="v"){if(fv.quer===1){fv.quer=2;send({t:"volta"})}const on=engine.online();if(on.length&&on.every(p=>engine.prontos.includes(p.i))){if(!fv.todos)fv.todos=Date.now();else if(Date.now()-fv.todos>1200){fv.todos=0;acabaFesta(()=>engine.retoma());return}}else fv.todos=0}
+ if(m!==ant){virada.hidden=!m;virada.className=m?"v-"+m:"";document.documentElement.classList.toggle("virando",!!m);fv.k="";fv.r=null;
+  if(m==="conta"){Fogos.rate(0);cala();if(main){Sound.play("tensao");if(r>12)fala(r>55&&r<=60?`Falta um minuto para ${ANO}!`:`Faltam ${r} segundos!`)}}
+  else if(m==="fim"){Fogos.rate(3);Fogos.confete();if(main)Sound.play("final");["prato","fogos"].forEach(Sound.fx);if(navigator.vibrate)navigator.vibrate([200,80,200,80,400]);fala(`Feliz ${ANO}!`)}
+  else{Fogos.rate(m||role==="home"?.5:0);if(main)Sound.play(engine.festa==="v"?"festa":null);if(main&&S)bar();mostraReac()}}
+ if(!m)return;
+ const k=JSON.stringify([m,role,!!(S&&eu()),partida(),S&&S.vi,Date.now()-lastState<15000,m==="fim"&&main&&r<=-8,fv.sair,m==="v"&&[fv.quer>0,S.vp,S.players.map(p=>[p.i,p.on,p.n])]]);if(k!==fv.k){fv.k=k;telaVirada(m,r);fv.r=null}
+ if(m==="conta"&&r!==fv.r){fv.r=r;const n=h("div",{class:"num"+(r<=10?" dez":""),"data-vnum":1},r);virada.querySelector("[data-vnum]").replaceWith(n);virada.querySelector("[data-vfrase]").textContent=r<=10?"Todo mundo junto!":FRASES[Math.floor((TRAVA-r)/10)%FRASES.length];
+  if(r===10)Sound.play(null);if(r<=10){Sound.fx("bip");if(navigator.vibrate)navigator.vibrate(60);if(main)fala(String(r))}else if(main)Sound.fx("tac");if(r===30&&main)fala("Trinta segundos!");if(r===2&&main)Sound.fx("tambor")}
+ // Fogos com som no primeiro minuto do ano
+ if(m==="fim"){const t=Date.now();if(r>-60&&t>fv.fogo){fv.fogo=t+(main?350:900)+Math.random()*700;Sound.fx("fogos");Fogos.boom()}else if(r<=-60&&fv.r!=="calmo"){fv.r="calmo";Fogos.rate(1);if(main)Sound.play("festa")}}}
+setInterval(tique,200);
 // ---- céu: pôr do sol no fim da tarde, noite cada vez mais escura até a meia-noite
 const CEU=[[0,"050a26","0a1240","16307f"],[5,"0a1240","1b2a6b","4b4a86"],[7,"0f4c8a","1a62a3","2a78b8"],[16.5,"0f4c8a","1a62a3","2a78b8"],[18,"2b2a6b","8a3a7d","c04a3c"],[19.3,"1a1b55","46307c","8a3f74"],[20.5,"0b1546","101d5c","2347b8"],[24,"050a26","0a1240","16307f"]];
 function ceu(){const hp=new URLSearchParams(location.search).get("hora"),d=new Date(),t=hp?+hp:d.getHours()+d.getMinutes()/60;let k=0;while(k<CEU.length-2&&CEU[k+1][0]<=t)k++;const A=CEU[k],B=CEU[k+1],f=Math.max(0,Math.min(1,(t-A[0])/(B[0]-A[0]))),mix=(a,b)=>"#"+[0,2,4].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,"0")).join("");
  const R=document.documentElement.style;[1,2,3].forEach(i=>R.setProperty("--ceu"+i,mix(A[i],B[i])));const noite=t<5?1:t<18?0:Math.min(1,(t-18)/3);R.setProperty("--estrelas",noite.toFixed(2));
  const sol=t>=16&&t<19.2;R.setProperty("--astro",sol?"radial-gradient(circle,#fff3c4 0 35%,#ffc93c 60%,#ff9a4d 100%)":"radial-gradient(circle at 68% 38%,transparent 0 38%,#fdf6d8 39.5%)");R.setProperty("--astroy",sol?18+(t-16)/3.2*66+"vh":Math.max(9,72-(t<5?5:t-19.2)*13)+"vh");R.setProperty("--astroon",sol||t>=19.2||t<5?1:0)}
 ceu();setInterval(ceu,60000);
-function fecha(){const p=vs==="p";vs="fora";virada.hidden=true;document.documentElement.classList.remove("virando");Fogos.rate(role==="home"?.5:0);Sound.play(null);if(engine){if(p)engine.pause(false);if(S)sons(S);bar()}}
+acertaRelogio();setInterval(acertaRelogio,12e5);addEventListener("online",acertaRelogio);
 
 window.__vf={get S(){return S},get engine(){return engine},get net(){return net}};
 const c0=hashCode(),h0=sessao.get("host"),s0=store.get("sala");
