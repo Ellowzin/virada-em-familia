@@ -82,7 +82,7 @@ class Engine{
   case"antiga":if(!p)break;if(m.d==null){p.o=null;delete this.antigas[p.i];this.soon(60)}
    else if(idOk(m.f)&&imagemOk(m.d,95000)&&p.o!==m.f){p.o=m.f;this.antigas[p.i]={f:m.f,d:m.d};this.soon(60)}break;
   case"mural":{if(!p||this.solo||!idOk(m.f)||!imagemOk(m.d,150000))break;const tem=this.mural.some(x=>x.f===m.f);
-   if(!tem&&!(this.fora||[]).includes(m.f)){if(this.mural.length>=80||this.mural.filter(x=>x.i===p.i).length>=15){this.out("priv",p.i,{t:"muralok",f:m.f,cheio:1});break}
+   if(!tem&&!(this.fora||[]).includes(m.f)){if(this.mural.length>=150||this.mural.filter(x=>x.i===p.i).length>=30){this.out("priv",p.i,{t:"muralok",f:m.f,cheio:1});break}
     const x={f:m.f,d:m.d,n:p.n,i:p.i};this.mural.push(x);this.out("mural",null,{t:"mural",...x});this.soon(60)}this.out("priv",p.i,{t:"muralok",f:m.f});break}
   case"pede":{const x=p&&(Object.values(this.fotos).find(x=>x.f===m.f)||this.boss&&(this.q&&this.q.foto===m.f&&Object.values(this.antigas).find(x=>x.f===m.f)||this.mural.find(x=>x.f===m.f)));if(x)this.out("priv",p.i,{t:"foto",f:x.f,d:x.d});break}
   case"bye":this.kick(m.i);break;
