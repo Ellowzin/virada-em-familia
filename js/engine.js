@@ -24,10 +24,10 @@ class Engine{
  // out(kind,pid,obj): "state" vai para todos, "priv" só para um celular
  constructor(o){this.out=o.out;this.store=o.store;this.speed=o.speed||1;this.solo=!!o.solo;this.boss=o.boss||null;
   this.sid=rid();this.v=0;this.fotos={};this.match=rid();this.players=[];this.phase="lobby";this.mode="solo";this.nTeams=2;this.len="normal";
-  this.games=C.ORDER.slice();this.tscore=[0,0,0,0];this.until=0;this.paused=0;this.plan=[];this.gi=0;this.qi=0;this.q=null;this.res=null;this.ans={};this.taps={};this.hits=[];this.st={};this.tracos=[];this.chutes=[];this.premios=null;this.roleta=true;this.shot=true;this.rol=null;this.sorteados=[];this.duelados=[];this.antigas={};this.mural=[];this.vezes={};this.vez=0;this.passou=[];this.festa=0;this.prontos=[];
+  this.games=C.ORDER.slice();this.tscore=[0,0,0,0];this.until=0;this.paused=0;this.plan=[];this.gi=0;this.qi=0;this.q=null;this.res=null;this.ans={};this.taps={};this.hits=[];this.st={};this.tracos=[];this.chutes=[];this.premios=null;this.roleta=true;this.shot=true;this.rol=null;this.sorteados=[];this.duelados=[];this.antigas={};this.mural=[];this.vezes={};this.vez=0;this.passou=[];this.festa=0;this.prontos=[];this.banidos=new Set();
   if(o.saved)this.restore(o.saved);
   this.timer=setInterval(()=>this.tick(),100);this.beat=setInterval(()=>this.push(),2000)}
- stop(){clearInterval(this.timer);clearInterval(this.beat);clearTimeout(this._p)}
+ stop(){this.morto=true;clearInterval(this.timer);clearInterval(this.beat);clearTimeout(this._p)}
  save(){return{sid:this.sid,v:this.v,players:this.players,mode:this.mode,nTeams:this.nTeams,len:this.len,games:this.games,gv:3,vezes:this.vezes,roleta:this.roleta,shot:this.shot,at:Date.now(),
   jogo:["intro","play","reveal","score","roleta"].includes(this.phase)?{phase:this.phase,match:this.match,plan:this.plan,gi:this.gi,qi:this.phase==="intro"?(this.ini||0):this.qi,ts:this.tscore,st:this.st,so:this.sorteados}:undefined}}
  // Ao reabrir a página, a sala volta com as mesmas pessoas e, se havia partida, ela segue da próxima pergunta
@@ -54,7 +54,7 @@ class Engine{
   players:this.players.map(p=>({i:p.i,n:p.n,a:p.a,f:p.f||undefined,o:p.o||undefined,k:p.k?1:undefined,fg:this.conta(p.i).seq>=3?this.conta(p.i).seq:undefined,t:p.t,s:p.s,on:this.on(p)})),ts:this.tscore.slice(0,this.nTeams),leader:this.leader(),
   left:this.left(),paused:!!this.paused,game:g?{k:g.k,i:this.gi,of:this.plan.length,x2:this.dobro()?1:undefined}:null,roleta:this.roleta,shot:this.shot,rol:this.phase==="roleta"?this.rol:undefined,qid:this.qid(),q:this.q,
   done:Object.keys(this.ans),taps:this.phase==="play"&&this.q&&this.q.type==="tap"?this.taps:undefined,hits:this.q&&this.q.type==="mime"?this.hits:undefined,res:this.res,dica:this.phase==="play"?this.dica():undefined,chutes:this.phase==="play"&&this.q&&(this.q.type==="draw"||this.q.type==="mime")?this.chutes.slice(-6):undefined,premios:this.phase==="end"?this.premios:undefined,semtv:this.boss&&!this.solo?1:undefined,vi:this.festa||undefined,vp:this.festa==="v"?this.prontos:undefined,mt:this.mt?{l:this.faltaMural(),p:this.mt.p||undefined}:undefined,desejos:this.solo?undefined:Object.keys(this.capsula()).length,mural:!this.solo&&(this.phase==="end"||this.phase==="lobby"||this.festa==="m")&&this.mural.length?this.mural.map(x=>({f:x.f,n:x.n})):undefined,hall:this.phase==="end"||this.phase==="lobby"?this.hall().slice(0,8):undefined}}
- push(){clearTimeout(this._p);this._p=null;this._last=Date.now();this.out("state",null,this.state());if(!this.solo)this.store&&this.store.set("sala",this.save())}
+ push(){if(this.morto)return;clearTimeout(this._p);this._p=null;this._last=Date.now();this.out("state",null,this.state());if(!this.solo)this.store&&this.store.set("sala",this.save())}
  soon(ms=150){if(!this._p)this._p=setTimeout(()=>this.push(),ms)}
  set(phase,ms){this.phase=phase;this.until=ms?Date.now()+ms/this.speed:0;if(this.paused)this.pLeft=ms;
   this.mt=phase==="end"&&!this.solo?{l:this.tMural||35000,p:0,at:Date.now()}:null;this.push()}
@@ -72,7 +72,9 @@ class Engine{
  recv(m){if(!m||typeof m!=="object"||typeof m.i!=="string"||m.i.length>24)return;let p=this.get(m.i);
   if(p){const was=this.on(p);p.seen=Date.now();if(!was)this.soon()}
   switch(m.t){
-  case"hello":{const n=String(m.n||"").trim().slice(0,14)||"Convidado",a=String(m.a||"🎉").slice(0,8);
+  case"hello":{// Quem foi tirado da sala só volta se pedir
+   if(!p&&this.banidos.has(m.i)){if(!m.r){this.out("priv",m.i,{t:"fora"});break}this.banidos.delete(m.i)}
+   const n=String(m.n||"").trim().slice(0,14)||"Convidado",a=String(m.a||"🎉").slice(0,8);
    if(!p){if(this.players.length>=MAXP)return;p={i:m.i,n,a,t:this.smallTeam(),s:0,seen:Date.now()};this.players.push(p)}
    let nn=n,k=2;while(this.players.some(x=>x!==p&&x.n.toLowerCase()===nn.toLowerCase()))nn=n.slice(0,12)+" "+k++;p.n=nn;p.a=a;if(!!m.k!==!!p.kd){p.kd=!!m.k;if(p.kd)p.kh=undefined}p.k=p.kh===undefined?!!p.kd:p.kh;this.soon(60);this.sendPriv(p.i);if(this.phase==="play"&&this.q&&this.q.type==="draw"&&this.tracos.length&&this.boss)this.out("priv",p.i,{t:"traco",q:this.qid(),s:this.tracos});break}
   // Fotos vão em mensagens separadas do estado e ficam só na memória do aparelho principal
@@ -119,6 +121,8 @@ class Engine{
    if(R.st==="escolhe"&&dono&&m.a==="escolhe"){const o=R.ops.find(o=>o.k===m.k);if(o&&!(o.k==="shot"&&p.k)){R.st="faz";R.sel=o;this.set("roleta",40000)}}
    else if(R.st==="escolhe"&&dono&&m.a==="passa")this.fimRoleta(false);
    else if(R.st==="faz"&&(dono||p.i===this.leader())&&(m.a==="fiz"||m.a==="passa"))this.fimRoleta(m.a==="fiz");break}
+  // O celular pergunta quais lembranças dele já estão guardadas aqui
+  case"confere":if(p&&!this.solo&&Array.isArray(m.ids)){const c=this.capsula();this.out("priv",p.i,{t:"confere",falta:m.ids.slice(0,20).filter(id=>typeof id==="string"&&!Object.prototype.hasOwnProperty.call(c,id))})}break;
   case"volta":if(p&&this.festa==="v"&&!this.prontos.includes(p.i)){this.prontos.push(p.i);this.push()}break;
   case"ctl":if(m.i!==this.leader()||this.festa)break;
     if(m.cmd==="start"&&this.phase==="lobby")this.start();
@@ -129,10 +133,10 @@ class Engine{
   if(this.phase==="play"&&this.q){this.paused=0;this.auto=0;return this.hits.length?this.next():this.intro(this.qi)}
   this.pause(false);if(this.phase==="roleta"&&this.rol.st!=="fim"&&this.rol.st!=="gira")this.set("roleta",this.rol.st==="faz"?40000:25000)}
  encerra(){this.festa=0;this.prontos=[];this.paused=0;this.auto=0;this.finish()}
- passaVez(){const q=this.q,qs=this.plan[this.gi].qs;this.passou.push(q.actor);
+ passaVez(saiu){const q=this.q,qs=this.plan[this.gi].qs;this.passou.push(q.actor);
   const l=this.online().filter(p=>!this.passou.includes(p.i)&&(this.mode!=="teams"||p.t===q.team)),sem=l.filter(p=>!qs.slice(this.qi+1).some(x=>x.actor===p.i)),n=shuffle(sem.length?sem:l)[0];
   if(!n){this.todos=true;return this.next()}
-  qs[this.qi].actor=n.i;this.play(this.vez+1,q.actor)}
+  qs[this.qi].actor=n.i;this.play(this.vez+1,saiu?null:q.actor)}
  // Quem pode responder agora: fica de fora quem desenha, quem é o dono da foto e, no duelo, quem não está na vez
  votantes(){const q=this.q;return this.online().filter(p=>q.type==="duel"?q.par.includes(p.i)===(q.et==="vale"):p.i!==q.actor&&p.i!==this.dono)}
  // O aparelho principal pode corrigir quem esqueceu de marcar "Sou criança"
@@ -152,7 +156,10 @@ class Engine{
  ckey(){return this.capKey||"capsula"}
  capsula(){return(this.store&&this.store.get(this.ckey()))||{}}
  live(m){return this.phase==="play"&&!!this.q&&!this.paused&&m.q===this.qid()}
- kick(i){delete this.fotos[i];delete this.antigas[i];this.players=this.players.filter(p=>p.i!==i);this.push()}
+ kick(i,tirado){if(tirado&&i!==this.boss){this.banidos.add(i);this.out("priv",i,{t:"fora"})}const vez=this.phase==="play"&&this.q&&this.q.actor===i,rol=this.phase==="roleta"&&this.rol&&this.rol.i===i&&this.rol.st!=="fim";
+  delete this.fotos[i];delete this.antigas[i];this.players=this.players.filter(p=>p.i!==i);
+  // Se era a vez de quem saiu, o jogo não fica parado esperando
+  if(vez&&!this.paused){if(this.hits.length||Object.keys(this.ans).length)this.next();else this.passaVez(1)}else if(rol&&!this.paused)this.fimRoleta(false);else this.push()}
  sendPriv(i){if(this.phase==="play"&&this.q&&(this.q.type==="mime"||this.q.type==="draw")&&this.q.actor===i)this.out("priv",i,{t:"priv",q:this.qid(),w:this.wi,word:this.words[this.wi]})}
  smallTeam(){let b=0,bn=1e9;for(let t=0;t<this.nTeams;t++){const n=this.players.filter(p=>p.t===t).length;if(n<bn){bn=n;b=t}}return b}
  cfg(c){Object.assign(this,c);if(c.nTeams)this.players.forEach(p=>{if(p.t>=this.nTeams){p.t=-1;p.t=this.smallTeam()}});this.push()}

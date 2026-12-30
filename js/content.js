@@ -327,29 +327,29 @@ mimica: ["Estourar champanhe","Pular sete ondas","Soltar fogos","Contagem regres
 "Pescar um peixe enorme","Empinar pipa","Pular corda","Jogar boliche","Tirar leite da vaca","Dirigir caminhão","Matar barata","Passar perfume","Calçar sapato apertado","Comer macarrão","Chupar limão","Tomar injeção","Andar na chuva","Guarda-chuva virando no vento","Atravessar a rua","Ninar bebê","Trocar fralda","Fazer ginástica","Levantar peso","Yoga","Jogar pingue-pongue","Cobrar pênalti","Juiz de futebol","Torcedor nervoso","Goleiro frangueiro","Cavaleiro","Rei no trono","Bruxa na vassoura","Lobisomem","Múmia","Sapo","Cobra","Pavão","Urso","Preguiça","Gorila","Tartaruga","Canto do galo","Mosca na sopa","Dinossauro","Fila do banco","Elevador lotado","Ônibus cheio","Procurar os óculos","Assistir a filme de terror","Chorar com novela","Cortar cebola","Virar panqueca","Abrir pote difícil","Pintar a parede"]
 };
 const GAMES = {
- quiz:{cor:["#8e24aa","#3b0f6b"],deco:"❓🎯💡",name:"Quiz da Virada",icon:"🎯",how:"Escolha a resposta certa. Quanto mais rápido, mais pontos.",dur:20000},
- familia:{cor:["#2e7d32","#0f3d14"],deco:"🏡❤️👵",name:"Perguntas da Família",icon:"🏡",how:"Perguntas criadas por vocês. Quem conhece melhor a família?",dur:20000},
- brinde:{cor:["#a86400","#5e3200"],deco:"🍾🥂🫧",name:"Estoura a Champanhe",icon:"🍾",how:"Toque na garrafa o mais rápido que conseguir por 10 segundos.",dur:10000},
- emoji:{cor:["#00796b","#003d36"],deco:"😀🤔😎",name:"Que emoji é esse?",icon:"🤔",how:"Descubra o filme, o ditado ou a tradição pelos emojis.",dur:25000},
- relogio:{cor:["#3949ab","#10164f"],deco:"⏱️⌛🔔",name:"Relógio da Virada",icon:"⏱️",how:"Comece a contar e pare no tempo pedido. O relógio some no meio!",dur:35000},
- vf:{cor:["#b3261e","#560f0b"],deco:"✅❌🤥",name:"Verdade ou Mentira",icon:"🤥",how:"A frase é verdade ou é mentira?",dur:15000},
- maioria:{cor:["#00629b","#00304d"],deco:"👀🗳️😂",name:"A Cara de Quem?",icon:"👀",how:"Vote em quem combina com a frase. Ganha ponto quem votar com a maioria.",dur:25000},
-desenho:{cor:["#c2185b","#5c0a2b"],deco:"🎨✏️🖍️",name:"Desenhe e Adivinhe",icon:"🎨",how:"Uma pessoa desenha no celular e o resto escreve o palpite. Não vale falar a resposta!",dur:80000},
- mimica:{cor:["#ad3b00","#4f1a00"],deco:"🎭🤸🙊",name:"Mímica",icon:"🎭",how:"Uma pessoa faz a mímica, sem falar. O resto diz em voz alta ou escreve no celular.",dur:90000},
- foto:{cor:["#8d5524","#3b210b"],deco:"📷👶🎞️",name:"Quem é na foto?",icon:"👶",how:"Uma foto antiga aparece embaçada e vai ficando nítida. De quem é?",dur:25000},
- cantarola:{cor:["#6a1b9a","#2c0745"],deco:"🎶🎤🎵",name:"Cantarola",icon:"🎶",how:"Uma pessoa cantarola a música sem cantar a letra. O resto diz ou escreve o nome dela.",dur:90000},
- retro:{cor:["#00695c","#00302a"],deco:"📅🏆🗞️",name:"Retrospectiva 2026",icon:"📅",how:"O que aconteceu no ano que está acabando?",dur:20000},
- duelo:{cor:["#b71c1c","#1a1a4d"],deco:"⚔️🔥🥊",name:"Duelo",icon:"⚔️",how:"Duas pessoas se enfrentam no celular. O resto aposta em quem vence.",dur:20000}
+ quiz:{cor:"#6a2c62",arte:"alvo",name:"Quiz da Virada",how:"Escolha a resposta certa. Quanto mais rápido, mais pontos.",dur:20000},
+ familia:{cor:"#1f6a4a",arte:"casa",name:"Perguntas da Família",how:"Perguntas criadas por vocês. Quem conhece melhor a família?",dur:20000},
+ brinde:{cor:"#94520c",arte:"garrafa",name:"Estoura a Champanhe",how:"Toque na garrafa o mais rápido que conseguir por 10 segundos.",dur:10000},
+ emoji:{cor:"#0f6670",arte:"careta",name:"Que emoji é esse?",how:"Descubra o filme, o ditado ou a tradição pelos emojis.",dur:25000},
+ relogio:{cor:"#2b4c92",arte:"cronometro",name:"Relógio da Virada",how:"Comece a contar e pare no tempo pedido. O relógio some no meio!",dur:35000},
+ vf:{cor:"#9c2a22",arte:"nariz",name:"Verdade ou Mentira",how:"A frase é verdade ou é mentira?",dur:15000},
+ maioria:{cor:"#1d5c86",arte:"urna",name:"A Cara de Quem?",how:"Vote em quem combina com a frase. Ganha ponto quem votar com a maioria.",dur:25000},
+desenho:{cor:"#a02c58",arte:"lapis",name:"Desenhe e Adivinhe",how:"Uma pessoa desenha no celular e o resto escreve o palpite. Não vale falar a resposta!",dur:80000},
+ mimica:{cor:"#9d4415",arte:"mascara",name:"Mímica",how:"Uma pessoa faz a mímica, sem falar. O resto diz em voz alta ou escreve no celular.",dur:90000},
+ foto:{cor:"#74492b",arte:"retrato",name:"Quem é na foto?",how:"Uma foto antiga aparece embaçada e vai ficando nítida. De quem é?",dur:25000},
+ cantarola:{cor:"#573a88",arte:"microfone",name:"Cantarola",how:"Uma pessoa cantarola a música sem cantar a letra. O resto diz ou escreve o nome dela.",dur:90000},
+ retro:{cor:"#466325",arte:"folhinha",name:"Retrospectiva 2026",how:"O que aconteceu no ano que está acabando?",dur:20000},
+ duelo:{cor:"#84202b",arte:"espadas",name:"Duelo",how:"Duas pessoas se enfrentam no celular. O resto aposta em quem vence.",dur:20000}
 };
 const PRENDAS=["Imite alguém da família até adivinharem quem é","Cante o refrão de uma música","Faça uma declaração de amor para a ceia","Conte uma piada","Fale como locutor de rodeio por 15 segundos","Fique de estátua por 15 segundos, sem rir","Mande um beijo para cada pessoa da sala","Imite um animal até alguém acertar","Faça um brinde com rima","Elogie a pessoa à sua direita","Desfile como em uma passarela","Diga três vezes, bem rápido: três pratos de trigo para três tigres tristes","Fale como robô até a próxima rodada","Cante Parabéns como cantor de ópera","Narre a festa como se fosse um jogo de futebol","Faça a sua melhor cara de novela"];
 const ORDER=["quiz","brinde","foto","emoji","duelo","relogio","desenho","familia","retro","vf","cantarola","maioria","mimica"];
-const DUELOS={reflexo:{e:"🚦",n:"Reflexo",how:"Espere a tela ficar verde e toque. Quem tocar antes da hora queima a largada!",dur:14000},
- corrida:{e:"👆",n:"Corrida de toques",how:"Quem der 30 toques primeiro vence.",dur:16000},
- ordem:{e:"🔢",n:"Um a nove",how:"Toque nos números em ordem, do 1 ao 9, o mais rápido possível.",dur:30000}};
-const TEAMS=[{n:"Time Champanhe",e:"🍾",c:"#ffc93c"},{n:"Time Romã",e:"❤️",c:"#ff6b6b"},{n:"Time Lentilha",e:"🍀",c:"#3ddc97"},{n:"Time Ondas",e:"🌊",c:"#5cc8ff"}];
+const DUELOS={reflexo:{arte:"farol",n:"Reflexo",how:"Espere a tela ficar verde e toque. Quem tocar antes da hora queima a largada!",dur:14000},
+ corrida:{arte:"dedo",n:"Corrida de toques",how:"Quem der 30 toques primeiro vence.",dur:16000},
+ ordem:{arte:"numeros",n:"Um a nove",how:"Toque nos números em ordem, do 1 ao 9, o mais rápido possível.",dur:30000}};
+const TEAMS=[{n:"Time Champanhe",arte:"garrafa",c:"#f9b826"},{n:"Time Romã",arte:"roma",c:"#ef6048"},{n:"Time Lentilha",arte:"lentilha",c:"#58b878"},{n:"Time Ondas",arte:"onda",c:"#62aee0"}];
 const AVATARS=["🎉","🍾","🎆","🥳","😎","👑","🦁","🐼","🦊","🐸","🦄","🐙","🐶","🐱","🐢","🦜","🍉","🍍","🍇","🍓","⚽","🎸","🚀","🌵"];
 const REACOES=["😂","👏","😱","🔥","❤️"];
 // Reações da contagem da virada
 const FESTA=["🍾","🥂","🍹","🍺","🤩","🎉","🎆","❤️"];
-const TINTAS=["#111a45","#e63946","#f4a300","#2a9d5c","#2f6fed","#8d5a3a","#ffffff"];
+const TINTAS=["#241a1c","#e63946","#f4a300","#2a9d5c","#2f6fed","#8d5a3a","#fffaf0"];
 if(typeof module!=="undefined")module.exports={CONTENT,GAMES,ORDER,TEAMS,AVATARS,REACOES,FESTA,TINTAS,PRENDAS,DUELOS};

@@ -1,6 +1,6 @@
 // Sons e músicas originais, gerados na hora pelo navegador (sem arquivos e sem direitos autorais).
-const Sound=(()=>{let ctx,master,music,sfx,noise,timer=null,song=null,step=0,nextT=0;
- let vol={on:localStorage.getItem("vf-som")!=="0",music:localStorage.getItem("vf-musica")!=="0"};
+const Sound=(()=>{const ler=k=>{try{return localStorage.getItem(k)}catch(e){return null}},por=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};let ctx,master,music,sfx,noise,timer=null,song=null,step=0,nextT=0;
+ let vol={on:ler("vf-som")!=="0",music:ler("vf-musica")!=="0"};
  const f=m=>440*Math.pow(2,(m-69)/12);
  function init(){if(ctx){if(ctx.state!=="running")ctx.resume();return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();
   const lim=ctx.createDynamicsCompressor();lim.threshold.value=-12;lim.ratio.value=8;lim.connect(ctx.destination);
@@ -38,6 +38,7 @@ const Sound=(()=>{let ctx,master,music,sfx,noise,timer=null,song=null,step=0,nex
   intro:t=>[60,67,72,76].forEach((n,k)=>tone(n,t+k*.1,.3,.35,"sawtooth")),
   // Assobio subindo, estouro grave e estalos espalhados
   fogos:t=>{const s=.35+Math.random()*.35,g=.6+Math.random()*.4;tone(66+Math.random()*8,t,s,.12,"sine",sfx,94+Math.random()*8);hit(t+s,1.1,.75*g,520,"lowpass");tone(38,t+s,.5,.9*g,"sine",sfx,24);for(let i=0;i<9;i++)hit(t+s+.12+Math.random()*.8,.05,.16*g,3500+Math.random()*3500)},
+  carimbo:t=>{tone(45,t,.16,.9,"sine",sfx,30);hit(t,.09,.4,900,"lowpass");hit(t+.01,.05,.12,3000)},
   tac:t=>{tone(76,t,.05,.22,"triangle");hit(t,.03,.06,6000)},
   bip:t=>{tone(81,t,.22,.5,"square");tone(69,t,.25,.5)},
   tim:t=>{[96,103,108].forEach((n,k)=>tone(n,t+k*.012,.9-.2*k,.3-.07*k,"sine"))},
@@ -49,11 +50,12 @@ const Sound=(()=>{let ctx,master,music,sfx,noise,timer=null,song=null,step=0,nex
   bonus:t=>[79,83,86,91].forEach((n,k)=>tone(n,t+k*.05,.14,.35)),
   vitoria:t=>[60,64,67,72,67,72,76,79].forEach((n,k)=>{tone(n,t+k*.13,.35,.4,"sawtooth");tone(n+12,t+k*.13,.35,.2)})};
  function fx(n){if(ctx&&ctx.state==="running"&&vol.on)FX[n](ctx.currentTime+.005)}
- const once=()=>init();addEventListener("pointerdown",once);addEventListener("keydown",once);
+ // O iPhone só libera o som quando o dedo sai da tela, então não basta ouvir o começo do toque
+ const once=()=>init();["pointerdown","pointerup","touchend","click","keydown"].forEach(e=>addEventListener(e,once,{passive:true}));
  document.addEventListener("visibilitychange",()=>{if(ctx){document.hidden?ctx.suspend():ctx.resume()}});
  // Baixa a música enquanto o narrador fala
  function duck(on){if(ctx)music.gain.setTargetAtTime(vol.music?(on?.1:.32):0,ctx.currentTime,.15)}
  return{init,fx,play,duck,get on(){return vol.on},get music(){return vol.music},
-  toggle(){vol.on=!vol.on;localStorage.setItem("vf-som",vol.on?"1":"0");if(ctx)master.gain.value=vol.on?.8:0;return vol.on},
-  toggleMusic(){vol.music=!vol.music;localStorage.setItem("vf-musica",vol.music?"1":"0");if(ctx)music.gain.value=vol.music?.32:0;return vol.music},
+  toggle(){vol.on=!vol.on;por("vf-som",vol.on?"1":"0");if(ctx)master.gain.value=vol.on?.8:0;return vol.on},
+  toggleMusic(){vol.music=!vol.music;por("vf-musica",vol.music?"1":"0");if(ctx)music.gain.value=vol.music?.32:0;return vol.music},
   _probe(){return{state:ctx&&ctx.state,song,step}}}})();

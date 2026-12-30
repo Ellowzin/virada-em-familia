@@ -34,8 +34,8 @@ Para testar antes da hora, abra o site com `?virada=180` no fim do endereço, s�
 
 ## Como funciona
 
-É um site estático, sem etapa de build. As regras rodam no aparelho principal (`js/engine.js`), e os aparelhos conversam por servidores MQTT públicos e gratuitos (`js/net.js`), usados ao mesmo tempo para um cobrir a queda do outro. As mensagens vão criptografadas com uma chave gerada a partir do código da sala, inclusive as fotos de perfil. A foto é recortada e reduzida no próprio celular e fica só na memória do aparelho principal: ela não vai para o repositório nem para o ranking salvo. As perguntas ficam em `js/content.js`, e as músicas e os sons são gerados pelo navegador em `js/audio.js`.
+É um site estático, sem etapa de build. As regras rodam no aparelho principal (`js/engine.js`), e os aparelhos conversam por servidores MQTT públicos e gratuitos (`js/net.js`), usados ao mesmo tempo para um cobrir a queda do outro. As mensagens vão criptografadas com uma chave gerada a partir do código da sala, inclusive as fotos de perfil. A foto é recortada e reduzida no próprio celular e fica só na memória do aparelho principal: ela não vai para o repositório nem para o ranking salvo. As perguntas ficam em `js/content.js`, e as músicas e os sons são gerados pelo navegador em `js/audio.js`. Os desenhos são próprios, feitos em SVG em `js/arte.js`, e o cenário de chácara fica no `index.html`. O céu muda com a hora do aparelho.
 
 ## Créditos
 
-[MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT, convertido com esbuild para navegadores mais antigos), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) e as fontes Shrikhand e Figtree (SIL Open Font License).
+[MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT, convertido com esbuild para navegadores mais antigos), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) e as fontes Londrina Solid e Signika (SIL Open Font License).

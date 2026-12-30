@@ -5,30 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Virada em Família</title>
 <meta name="description" content="Jogo de Ano Novo para a família: a tela mostra o QR Code e cada celular vira um controle.">
-<meta name="theme-color" content="#101d5c">
+<meta name="theme-color" content="#07272d">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2307272d'/><path fill='%23f9b826' d='M50 6l8 26 20-18-10 25 27 1-24 12 24 14-27-1 9 25-19-17-8 26-8-26-19 17 9-25-27 1 24-14L5 40l27-1-10-25 20 18z'/></svg>">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <div id="ceu" aria-hidden="true"><i></i></div>
 <canvas id="fogos" aria-hidden="true"></canvas>
-<div id="calcadao" aria-hidden="true"></div>
+<div id="fundo" aria-hidden="true"></div>
+<div id="paisagem" aria-hidden="true"><svg viewBox="0 0 1600 420" preserveAspectRatio="xMinYMax slice"><g fill="var(--m1)"><path d="M0 170C120 140 250 146 370 206 480 150 610 128 750 196 870 168 970 150 1090 200 1220 140 1380 130 1600 214V420H0Z"/></g><g fill="none" stroke="var(--m2)" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M480 176C550 156 610 158 660 178M510 194C570 176 620 178 650 192M1230 172C1300 152 1380 152 1450 174M1270 190C1330 174 1390 174 1430 186M30 184C70 170 110 168 150 178"/></g><g fill="var(--m2)"><g class="folhas" style="transform-origin:677px 140px"><path d="M677 140Q627 102 586 150Q627 128 677 140Z"/><path d="M677 140Q642 74 613 112Q642 100 677 140Z"/><path d="M677 140Q668 66 660 102Q668 92 677 140Z"/><path d="M677 140Q696 69 712 105Q696 95 677 140Z"/><path d="M677 140Q720 83 755 125Q720 109 677 140Z"/><path d="M677 140Q723 123 760 178Q723 149 677 140Z"/><path d="M677 140Q635 124 600 180Q635 150 677 140Z"/></g><path d="M693 330C698 254 692 197 674 140l6 2C700 216 708 264 709 330Z"/><circle cx="671" cy="148" r="7"/><circle cx="685" cy="149" r="7"/><g class="folhas" style="transform-origin:811px 190px"><path d="M811 190Q761 152 720 200Q761 178 811 190Z"/><path d="M811 190Q776 124 747 162Q776 150 811 190Z"/><path d="M811 190Q802 116 794 152Q802 142 811 190Z"/><path d="M811 190Q830 119 846 155Q830 145 811 190Z"/><path d="M811 190Q854 133 889 175Q854 159 811 190Z"/><path d="M811 190Q857 173 894 228Q857 199 811 190Z"/><path d="M811 190Q769 174 734 230Q769 200 811 190Z"/></g><path d="M771 340C776 280 787 235 808 190l6 2C800 250 786 288 787 340Z"/><circle cx="805" cy="198" r="7"/><circle cx="819" cy="199" r="7"/><path d="M152 232Q170 251 146 261Q144 280 110 273Q95 299 74 284Q45 295 38 271Q12 267 24 245Q-3 230 12 217Q7 198 41 196Q47 173 75 185Q100 163 115 182Q142 181 137 207Q165 215 152 232Z"/><path d="M74 334L77 255H93L97 334Z"/><path d="M1360 244Q1376 262 1354 271Q1352 289 1320 282Q1306 307 1286 293Q1260 303 1253 280Q1229 276 1240 256Q1215 242 1229 230Q1225 212 1256 210Q1261 189 1287 200Q1310 180 1325 198Q1350 196 1345 221Q1371 229 1360 244Z"/><path d="M1286 338L1289 266H1305L1309 338Z"/><path d="M0 318C170 296 330 306 500 316 690 340 860 300 1060 312 1260 324 1440 280 1600 306V420H0Z"/><path d="M557 242h6V400h-6z"/><path d="M847 230h6V400h-6z"/><path d="M1157 238h6V400h-6z"/><path d="M1427 228h6V400h-6z"/></g><g transform="translate(-648 0)"><path fill="var(--m2)" d="M800 214L930 146 1064 214 1050 222V330H816V222Z"/><path fill="var(--m1)" d="M796 216L930 144 1068 216 1056 222 930 158 808 222Z"/><g class="janelas" fill="var(--luz)"><path d="M838 246h34v34h-34zM888 246h34v34h-34zM986 246h40v34h-40z"/><path d="M936 246h34v78h-34z"/></g><g fill="none" stroke="var(--m2)" stroke-width="3.500"><path d="M855 246v34M838 263h34M905 246v34M888 263h34M1006 246v34M953 246v78"/></g><path fill="var(--m2)" d="M1000 168v-34h20v44z"/></g><g fill="none" stroke="var(--m3)" stroke-width="2.500"><path d="M408 214L414 219L421 224L427 228L433 232L440 236L446 240L452 243L459 246L465 248L471 250L478 252L484 254L490 255L497 256L503 257L509 258L516 258L522 258L528 257L535 256L541 255L547 254L554 252L560 250"/><path d="M560 250L572 256L584 261L596 266L608 270L620 274L632 277L645 280L657 282L669 283L681 284L693 284L705 284L717 283L729 282L741 280L753 278L765 275L778 271L790 267L802 262L814 257L826 251L838 245L850 238"/><path d="M850 238L863 245L876 251L889 256L902 262L915 266L928 270L940 273L953 276L966 278L979 280L992 281L1005 282L1018 282L1031 282L1044 280L1057 279L1070 277L1082 274L1095 271L1108 267L1121 262L1134 258L1147 252L1160 246"/><path d="M1160 246L1171 251L1182 256L1194 260L1205 264L1216 268L1228 270L1239 273L1250 275L1261 276L1272 277L1284 277L1295 277L1306 276L1318 275L1329 274L1340 271L1351 269L1362 266L1374 262L1385 258L1396 253L1408 248L1419 242L1430 236"/><path d="M1430 236L1440 242L1449 247L1459 251L1468 255L1478 259L1488 262L1497 265L1507 268L1516 270L1526 271L1535 272L1545 273L1555 273L1564 273L1574 272L1583 271L1593 270L1602 268L1612 265L1622 262L1631 259L1641 255L1650 251L1660 246"/></g><g class="luzes"><circle class="l0" cx="438" cy="242" r="6"/><circle class="l1" cx="469" cy="257" r="6"/><circle class="l2" cx="499" cy="264" r="6"/><circle class="l3" cx="530" cy="264" r="6"/><circle class="l0" cx="592" cy="271" r="6"/><circle class="l1" cx="624" cy="282" r="6"/><circle class="l2" cx="657" cy="289" r="6"/><circle class="l3" cx="689" cy="291" r="6"/><circle class="l0" cx="721" cy="290" r="6"/><circle class="l1" cx="753" cy="285" r="6"/><circle class="l2" cx="786" cy="275" r="6"/><circle class="l3" cx="818" cy="262" r="6"/><circle class="l0" cx="884" cy="262" r="6"/><circle class="l1" cx="919" cy="274" r="6"/><circle class="l2" cx="953" cy="283" r="6"/><circle class="l3" cx="988" cy="288" r="6"/><circle class="l0" cx="1022" cy="289" r="6"/><circle class="l1" cx="1057" cy="286" r="6"/><circle class="l2" cx="1091" cy="279" r="6"/><circle class="l3" cx="1126" cy="268" r="6"/><circle class="l0" cx="1194" cy="268" r="6"/><circle class="l1" cx="1228" cy="278" r="6"/><circle class="l2" cx="1261" cy="283" r="6"/><circle class="l3" cx="1295" cy="284" r="6"/><circle class="l0" cx="1329" cy="280" r="6"/><circle class="l1" cx="1362" cy="272" r="6"/><circle class="l2" cx="1396" cy="260" r="6"/><circle class="l3" cx="1463" cy="260" r="6"/><circle class="l0" cx="1496" cy="272" r="6"/><circle class="l1" cx="1529" cy="279" r="6"/><circle class="l2" cx="1561" cy="280" r="6"/><circle class="l3" cx="1594" cy="276" r="6"/><circle class="l0" cx="1627" cy="267" r="6"/></g><g fill="var(--m3)"><path d="M0 356C210 340 420 352 640 362 870 372 1100 340 1320 350 1430 354 1520 346 1600 340V420H0Z"/><path transform="translate(300 -4)" d="M620 366v-34h7v34zM660 367v-34h7v34zM700 368v-34h7v34zM740 368v-34h7v34zM612 340l140 3v6l-140-3zM612 354l140 3v6l-140-3z"/></g></svg></div>
+<div id="chao" aria-hidden="true"></div>
 <main id="app"></main>
 <div id="flutua" aria-hidden="true"></div>
 <div id="reacoes" hidden></div>
 <div id="relogio" hidden></div>
 <div id="barra"></div>
+<div id="pausa" role="status" hidden>Jogo pausado</div>
 <div id="aviso" role="status"></div>
 <div id="virada" hidden></div>
 <noscript>Ative o JavaScript do navegador para jogar.</noscript>
-<script src="vendor/mqtt.min.js?v=17"></script>
-<script src="vendor/qrcode.js?v=17"></script>
-<script src="js/content.js?v=17"></script>
-<script src="js/audio.js?v=17"></script>
-<script src="js/net.js?v=17"></script>
-<script src="js/engine.js?v=17"></script>
-<script src="js/fogos.js?v=17"></script>
-<script src="js/app.js?v=17"></script>
+<script src="vendor/mqtt.min.js?v=18"></script>
+<script src="vendor/qrcode.js?v=18"></script>
+<script src="js/arte.js?v=18"></script>
+<script src="js/content.js?v=18"></script>
+<script src="js/audio.js?v=18"></script>
+<script src="js/net.js?v=18"></script>
+<script src="js/engine.js?v=18"></script>
+<script src="js/fogos.js?v=18"></script>
+<script src="js/app.js?v=18"></script>
 </body>
 </html>
