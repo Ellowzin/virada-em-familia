@@ -15,6 +15,14 @@ const Sound=(()=>{const ler=k=>{try{return localStorage.getItem(k)}catch(e){retu
   festa:{bpm:104,ch:[[60,64,67,69],[57,60,64,67],[62,65,69,72],[55,59,62,65]],bass:[36,33,38,31],stab:[1,0,0,1,0,0,1,0,0,1,0,1,0,0,1,0],
    mel:[76,_,_,79,_,_,76,_,74,_,72,_,_,_,_,_, 72,_,_,76,_,_,72,_,69,_,67,_,_,_,_,_, 69,_,_,72,_,_,74,_,77,_,76,_,74,_,72,_, 71,_,_,74,_,_,79,_,_,_,77,_,74,_,71,_],pand:1},
   tensao:{bpm:122,ch:[[57,60,64],[57,60,64],[53,57,60],[52,56,59]],bass:[33,33,29,28],stab:[0,0,1,0,0,0,1,0,0,0,1,0,0,1,0,0],mel:null,tick:1,pand:1},
+  // Baião para a sala de espera: zabumba, triângulo e melodia com a sétima abaixada
+  forro:{bpm:100,ch:[[60,64,67,70],[58,62,65,70],[60,65,69,72],[60,64,67,70]],bass:[36,34,41,36],stab:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0],zab:1,
+   mel:[72,_,76,_,79,_,_,76,_,79,_,82,_,79,_,_, 77,_,74,_,77,_,_,74,_,70,_,74,_,_,_,_, 69,_,72,_,77,_,_,76,_,74,_,72,_,_,74,_, 76,_,_,72,_,_,72,_,_,_,_,_,_,_,_,_]},
+  // Samba para a mímica e o desenho: surdo no segundo tempo e tamborim
+  samba:{bpm:104,ch:[[57,60,65,67],[57,60,62,66],[58,62,65,67],[58,60,64,67]],bass:[41,38,43,36],stab:[1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,0],sur:1,
+   mel:[_,_,72,_,77,_,_,81,_,_,79,_,77,_,_,_, _,_,74,_,78,_,_,81,_,_,84,_,81,_,_,_, _,_,82,_,79,_,_,77,_,_,74,_,79,_,_,_, _,_,76,_,79,_,_,82,_,_,79,_,76,_,_,_]},
+  // Segundo tema das perguntas, dedilhado, para alternar com o primeiro
+  misterio:{bpm:112,ch:[[62,65,69],[58,62,65],[55,58,62],[57,61,64]],bass:[38,34,31,33],stab:[],arp:[0,_,1,2,_,1,2,_,0,_,1,2,_,1,2,1],mel:null,tick:1,pand:1},
   final:{bpm:126,ch:[[60,64,67],[65,69,72],[67,71,74],[60,64,67]],bass:[36,41,43,36],stab:[1,0,1,1,0,1,1,0,1,0,1,1,0,1,1,0],
    mel:[72,_,72,72,76,_,79,_,_,_,76,_,79,_,_,_, 81,_,81,81,77,_,81,_,_,_,84,_,81,_,_,_, 83,_,79,_,83,_,86,_,_,_,83,_,79,_,83,_, 84,_,_,79,_,_,76,_,72,_,_,_,_,_,_,_],pand:1}};
  function sched(){const S=SONGS[song];if(!S||!ctx)return;const dt=60/S.bpm/4;if(nextT<ctx.currentTime-.3)nextT=ctx.currentTime+.05;
@@ -22,6 +30,9 @@ const Sound=(()=>{const ler=k=>{try{return localStorage.getItem(k)}catch(e){retu
    if(s===0||s===8)tone(S.bass[b]+(s===8?7:0),t,.32,.75,"sine",music);if(s===8)tone(40,t,.22,.6,"sine",music,28);if(s===14)tone(S.bass[b],t,.12,.4,"sine",music);
    if(S.stab[s])c.forEach((n,k)=>tone(n+12,t+k*.007,.13,.1,"sawtooth",music));
    if(S.pand)hit(t,s%4===0?.05:.03,s%4===3?.16:.08,s%4===0?5000:8000,"highpass",music);
+   if(S.zab){if(s%8===0||s%8===3)tone(41,t,.2,s%8?.5:.75,"sine",music,31);if(s%8===6)hit(t,.05,.16,1800,"bandpass",music);hit(t,s%4===2?.11:.03,s%4===2?.09:.05,7500,"highpass",music)}
+   if(S.sur){if(s===4||s===12)tone(38,t,.3,.8,"sine",music,30);if(s===0||s===8)tone(45,t,.12,.35,"sine",music,40);if([0,2,4,5,7,9,11,12,14].includes(s))hit(t,.035,.12,3200,"bandpass",music);hit(t,.025,s%4===3?.09:.045,8000,"highpass",music)}
+   if(S.arp&&S.arp[s]!=null)tone(c[S.arp[s]]+12,t,.16,.2,"triangle",music);
    if(S.tick&&s%4===0)tone(s%8?88:93,t,.04,.12,"square",music);
    if(S.mel&&Math.floor(step/64)%2===0){const n=S.mel[step%64];if(n)tone(n,t,.26,.24,"triangle",music)}
    step++;nextT+=dt}}
@@ -58,4 +69,4 @@ const Sound=(()=>{const ler=k=>{try{return localStorage.getItem(k)}catch(e){retu
  return{init,fx,play,duck,get on(){return vol.on},get music(){return vol.music},
   toggle(){vol.on=!vol.on;por("vf-som",vol.on?"1":"0");if(ctx)master.gain.value=vol.on?.8:0;return vol.on},
   toggleMusic(){vol.music=!vol.music;por("vf-musica",vol.music?"1":"0");if(ctx)music.gain.value=vol.music?.32:0;return vol.music},
-  _probe(){return{state:ctx&&ctx.state,song,step}}}})();
+  _songs:SONGS,_probe(){return{state:ctx&&ctx.state,song,step}}}})();

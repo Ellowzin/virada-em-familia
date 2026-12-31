@@ -1,6 +1,6 @@
 // Regras do jogo. Roda só no aparelho principal, que manda o estado para todos os celulares.
 (function(root){
-const C=typeof module!=="undefined"?require("./content.js"):{CONTENT,GAMES,ORDER,TEAMS,REACOES,FESTA,TINTAS,PRENDAS,DUELOS};
+const C=typeof module!=="undefined"?require("./content.js"):{CONTENT,GAMES,ORDER,TEAMS,REACOES,FESTA,TINTAS,PRENDAS,DUELOS,PERGUNTAS};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rid=()=>Math.random().toString(36).slice(2,10);
 const fotoOk=d=>typeof d==="string"&&d.length<40000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d);
@@ -29,14 +29,18 @@ class Engine{
   this.timer=setInterval(()=>this.tick(),100);this.beat=setInterval(()=>this.push(),2000)}
  stop(){this.morto=true;clearInterval(this.timer);clearInterval(this.beat);clearTimeout(this._p)}
  save(){return{sid:this.sid,v:this.v,players:this.players,mode:this.mode,nTeams:this.nTeams,len:this.len,games:this.games,gv:3,vezes:this.vezes,roleta:this.roleta,shot:this.shot,at:Date.now(),
-  jogo:["intro","play","reveal","score","roleta"].includes(this.phase)?{phase:this.phase,match:this.match,plan:this.plan,gi:this.gi,qi:this.phase==="intro"?(this.ini||0):this.qi,ts:this.tscore,st:this.st,so:this.sorteados}:undefined}}
+  jogo:["intro","play","reveal","score","roleta"].includes(this.phase)?{phase:this.phase,match:this.match,plan:this.plan,gi:this.gi,qi:this.phase==="intro"?(this.ini||0):this.qi,ts:this.tscore,st:this.st,so:this.sorteados}:undefined,
+  fim:["podio","end"].includes(this.phase)?{match:this.match,plan:this.plan,gi:this.gi,qi:this.qi,tscore:this.tscore,st:this.st,premios:this.premios}:undefined}}
  // Ao reabrir a página, a sala volta com as mesmas pessoas e, se havia partida, ela segue da próxima pergunta
  restore(s){this.sid=s.sid;this.v=s.v+1000;this.mode=s.mode;this.nTeams=s.nTeams;this.len=s.len;this.roleta=s.roleta!==false;this.shot=s.shot!==false;this.vezes=s.vezes||{};this.games=s.gv===3?s.games:C.ORDER.slice();
-  this.players=s.players.map(p=>({...p,f:null,o:null,s:s.jogo?p.s:0,seen:0}));const j=s.jogo;if(!j)return;
+  this.players=s.players.map(p=>({...p,f:null,o:null,s:s.jogo||Engine.fimRecente(s)?p.s:0,seen:0}));const j=s.jogo;
+  // Recarregou na tela do resultado: ela volta igual, sem somar os pontos no ranking outra vez
+  if(!j){if(Engine.fimRecente(s)){Object.assign(this,s.fim);this.set("end",0)}return}
   Object.assign(this,{match:j.match,plan:j.plan,gi:j.gi,tscore:j.ts,st:j.st,sorteados:j.so});let q=j.qi;
   if(j.phase==="reveal")q++;else if(j.phase==="score"||j.phase==="roleta")q=1e9;
   if(q>=this.plan[this.gi].qs.length){q=0;if(++this.gi>=this.plan.length){this.gi--;this.qi=0;return this.finish()}}
   this.espera={n:s.players.filter(p=>s.at-p.seen<OFFLINE).length,ate:Date.now()+30000};this.intro(q)}
+ static fimRecente(s){return!!s.fim&&Date.now()-s.at<18e5}
  // O aparelho dormiu (tela bloqueada ou outra aba): o tempo parado não conta para ninguém
  acorda(ms){const a=Date.now();this.players.forEach(p=>{p.seen=Math.min(a,p.seen+ms)});if(this.until&&!this.paused)this.until+=ms;if(this.mt)this.mt.at+=ms}
  // Sem internet no aparelho principal, a partida pausa sozinha e volta quando a conexão voltar
@@ -165,21 +169,24 @@ class Engine{
  cfg(c){Object.assign(this,c);if(c.nTeams)this.players.forEach(p=>{if(p.t>=this.nTeams){p.t=-1;p.t=this.smallTeam()}});this.push()}
  mixTeams(){shuffle(this.players).forEach((p,k)=>p.t=k%this.nTeams);this.push()}
  // ---- partida
- pick(k,list,n){ // evita repetir perguntas entre partidas
-  const key="usadas-"+k;let used=(this.store&&this.store.get(key))||[];const id=x=>Array.isArray(x)?x[0]:x;
-  let free=list.filter(x=>!used.includes(id(x)));if(free.length<n){used=[];free=list}
-  const r=shuffle(free).slice(0,n);this.store&&this.store.set(key,used.concat(r.map(id)));return r}
+ // Evita repetir entre partidas. Quando todas já saíram, voltam primeiro as que saíram há mais tempo
+ pick(k,list,n){const key="usadas-"+k,id=x=>Array.isArray(x)?x[0]:x,ids=list.map(id);let used=((this.store&&this.store.get(key))||[]).filter((x,j,l)=>ids.includes(x)&&l.lastIndexOf(x)===j);
+  let free=list.filter(x=>!used.includes(id(x)));const falta=n-free.length;if(falta>0)free=free.concat(shuffle(used.slice(0,Math.max(falta,Math.floor(list.length/3)))).slice(0,falta).map(x=>list[ids.indexOf(x)]));
+  const r=shuffle(free).slice(0,n),novos=r.map(id);this.store&&this.store.set(key,used.filter(x=>!novos.includes(x)).concat(novos));return r}
  familia(){return((this.store&&this.store.get("familia"))||[])}
  available(){const n=this.online().length;return C.ORDER.filter(k=>this.games.includes(k)&&(k!=="familia"||this.familia().length)&&(k!=="maioria"||n>=3)&&(!["mimica","desenho","cantarola","duelo"].includes(k)||n>=2)&&(k!=="foto"||n>=3&&this.comFoto().length>=2))}
  comFoto(){return this.online().filter(p=>this.antigas[p.i])}
  // Perguntas da família e fotos antigas sempre entram. Os outros jogos se revezam entre as partidas
  sorteio(){const l=this.available(),n=this.limite||LIMITE[this.len]||8;if(l.length<=n)return l;const peso=k=>k==="familia"||k==="foto"?-1:this.vezes[k]||0;
-  const s=shuffle(l).sort((a,b)=>peso(a)-peso(b)).slice(0,n);s.forEach(k=>{this.vezes[k]=(this.vezes[k]||0)+1});return l.filter(k=>s.includes(k))}
+  const s=shuffle(l).sort((a,b)=>peso(a)-peso(b)).slice(0,n);s.forEach(k=>{this.vezes[k]=(this.vezes[k]||0)+1});return s}
+ // A ordem muda a cada partida, intercalando jogos de pergunta com os de agir
+ mistura(l){const q=shuffle(l.filter(k=>C.PERGUNTAS.includes(k))),o=shuffle(l.filter(k=>!C.PERGUNTAS.includes(k))),r=[];while(q.length||o.length)r.push((Math.random()*(q.length+o.length)<q.length?q:o).pop());
+  for(let j=1;j<r.length;j++){const p=x=>C.PERGUNTAS.includes(x);if(p(r[j])===p(r[j-1])){const m=r.findIndex((x,i)=>i>j&&p(x)!==p(r[j]));if(m>0)[r[j],r[m]]=[r[m],r[j]]}}return r}
  start(){const on=this.online();if(!on.length||this.festa)return;const L=COUNT[this.len]||COUNT.normal;
   if(this.mode==="teams")for(let t=0;t<this.nTeams;t++)if(!on.some(p=>p.t===t)){on.forEach((p,k)=>p.t=k%this.nTeams);break}
   this.match=rid();this.players.forEach(p=>p.s=0);this.tscore=[0,0,0,0];this.st={};this.premios=null;this.rol=null;this.sorteados=[];this.duelados=[];this.gi=0;this.qi=-1;
   const ks=on.some(p=>p.k),kid=(k,qs)=>{if(!ks)return qs;const b=this.pick("k"+k,C.CONTENT["k"+k],qs.length);qs.forEach((q,j)=>q.kid=k==="vf"?this.vf(b[j]):this.choice(k,b[j]));return qs};
-  this.plan=this.sorteio().map(k=>{let qs;
+  this.plan=this.mistura(this.sorteio()).map(k=>{let qs;
    if(k==="quiz"||k==="familia"||k==="emoji"||k==="retro")qs=this.pick(k,k==="familia"?this.familia():C.CONTENT[k],L.q).map(x=>this.choice(k,x)),qs=k==="familia"?qs:kid(k,qs);
    else if(k==="vf")qs=kid(k,this.pick(k,C.CONTENT.vf,L.q).map(x=>this.vf(x)));
    else if(k==="maioria")qs=this.pick(k,C.CONTENT.maioria,Math.min(L.q,5)).map(x=>({type:"vote",text:x}));

@@ -72,8 +72,8 @@ const titulo=()=>h("h1",{class:"titulo"},h("span",{class:"t1"},"Virada")," ",h("
 function home(){reset();store.del("dentro");sessao.del("host");role="home";code=null;mostraReac();history.replaceState(null,"",location.pathname+location.search);const sv=store.get("sala"),sc=store.get("codigo"),ok=sv&&sc&&sc.length===8&&recente(sv.at);Fogos.rate(.5);
  show(h("div",{class:"inicio larga col meio"},titulo(),h("p",{class:"contagem","data-ate":1},ate()),
   h("div",{class:"opcoes"},
-  ok&&h("button",{class:"btn claro",onclick:()=>(store.get("semtv")?semTV:tv)(sc,sv)},arte("roda"),`Continuar a sala ${sc}`,h("small",{},sv.jogo?"A partida segue de onde parou, com os pontos":"Volta com as mesmas pessoas")),
-  ok&&sv.jogo&&h("button",{class:"btn claro",onclick:()=>{delete sv.jogo;(store.get("semtv")?semTV:tv)(sc,sv)}},arte("trofeu"),"Começar outra partida",h("small",{},`Mesma sala ${sc}, com os pontos zerados`)),
+  ok&&h("button",{class:"btn claro",onclick:()=>(store.get("semtv")?semTV:tv)(sc,sv)},arte("roda"),`Continuar a sala ${sc}`,h("small",{},sv.jogo?"A partida segue de onde parou, com os pontos":Engine.fimRecente(sv)?"Volta para o resultado da última partida":"Volta com as mesmas pessoas")),
+  ok&&(sv.jogo||Engine.fimRecente(sv))&&h("button",{class:"btn claro",onclick:()=>{delete sv.jogo;delete sv.fim;(store.get("semtv")?semTV:tv)(sc,sv)}},arte("trofeu"),"Começar outra partida",h("small",{},`Mesma sala ${sc}, com os pontos zerados`)),
   h("button",{class:"btn",onclick:()=>tv()},arte("tv"),"Abrir na TV ou no computador",h("small",{},"A tela mostra o jogo e cada celular vira um controle")),
   h("button",{class:"btn claro",onclick:()=>semTV()},arte("celular"),"Jogar só com celulares",h("small",{},"Este celular comanda a partida e joga junto")),
   h("button",{class:"btn claro",onclick:digitar},arte("numeros"),"Entrar com o código",h("small",{},"Para quem não conseguiu ler o QR Code")),
@@ -95,14 +95,15 @@ function familia(back){overlay=true;const list=store.get("familia")||[],ins=[["P
 // ---- aparelho principal
 const MURAL=new URLSearchParams(location.search).get("mural");
 function hostNet(){const en=engine;let t;net=new Net(code,"host",pid,m=>engine&&engine.recv(m),n=>{clearTimeout(t);aviso.textContent=n?"":"Sem conexão com a internet. Tentando de novo…";t=setTimeout(()=>{if(engine!==en)return;if(n)en.volta();else en.queda();bar()},n?1200:2500)});net.onopen=()=>engine&&engine.push();
+ loops.push(setTimeout(()=>{if(net&&!net.up)aviso.textContent="Conectando à internet…"},2500));
  loops.push(setTimeout(()=>{if(net&&!net.up)aviso.textContent="Não consegui conectar. Confira a internet deste aparelho."},12000))}
 function open(c,saved,semtv){reset();code=c||newCode();store.set("codigo",code);store.set("semtv",semtv);sessao.set("host",code);try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}Sound.init();awake();
 if(!store.get(CAP)||!Object.keys(store.get(CAP)).length)store.set("capsula-ano",anoDesejo());
- engine=new Engine({store,saved,boss:semtv?pid:null,out:(k,i,o)=>{if(k==="state"){net&&net.send("a",o);onState(o)}else if(k==="foto"){net&&net.send("a",o);onFoto(o)}else if(k==="imagem"){if(semtv)net&&net.send("a",o);onFoto(o)}else if(k==="mural"){onFoto(o);cofre.poe(o)}else if(k==="traco"){if(semtv)net&&net.send("a",o);onTraco(o)}else if(k==="reage"){if(semtv)net&&net.send("a",o);onReage(o)}else{if(semtv&&i===pid)rota(o);else net&&net.send("p",o,i)}}});
+ engine=new Engine({store,saved,boss:semtv?pid:null,out:(k,i,o)=>{if(k==="state"){if(!engine)return;net&&net.send("a",o);onState(o)}else if(k==="foto"){net&&net.send("a",o);onFoto(o)}else if(k==="imagem"){if(semtv)net&&net.send("a",o);onFoto(o)}else if(k==="mural"){onFoto(o);cofre.poe(o)}else if(k==="traco"){if(semtv)net&&net.send("a",o);onTraco(o)}else if(k==="reage"){if(semtv)net&&net.send("a",o);onReage(o)}else{if(semtv&&i===pid)rota(o);else net&&net.send("p",o,i)}}});
  const en=engine;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}if(+MURAL)en.tMural=MURAL*1000;cofre.todos().then(l=>{if(engine!==en||!l.length)return;l.forEach(x=>{fotos[x.f]=x.d});en.mural=[...l.filter(x=>!en.mural.some(y=>y.f===x.f)),...en.mural];en.push()})}
 function tv(c,saved){open(c,saved,false);engine.capKey=CAP;role="tv";document.body.className="tv";hostNet();engine.push();bar()}
 function semTV(c,saved){const vai=()=>{open(c,saved,true);engine.capKey=CAP;role="cel";document.body.className="cel";hostNet();hello();engine.push();loops.push(setInterval(()=>send({t:"ping"}),4000));bar()};saved&&me.n?vai():perfil(vai,"Criar sala")}
-function sozinho(){perfil(()=>{reset();role="cel";Sound.init();awake();document.body.className="cel";engine=new Engine({solo:true,boss:pid,store,out:(k,i,o)=>k==="state"?onState(o):rota(o)});engine.games=["quiz","brinde","emoji","relogio","vf"];hello();engine.start();loops.push(setInterval(()=>send({t:"ping"}),4000));bar()},"Começar")}
+function sozinho(){perfil(()=>{reset();role="cel";Sound.init();awake();document.body.className="cel";engine=new Engine({solo:true,boss:pid,store,out:(k,i,o)=>k==="state"?onState(o):rota(o)});engine.games=["quiz","brinde","emoji","relogio","vf","retro"];hello();engine.start();loops.push(setInterval(()=>send({t:"ping"}),4000));bar()},"Começar")}
 
 // ---- celular
 // O Chrome do Android mostra só a galeria em campos de imagem. O campo com "capture" abre a câmera direto
@@ -122,10 +123,14 @@ function entrar(cc,novo){reset();pedi=!!novo;code=cc;store.set("dentro",{c:cc,at
    if(d>9000&&net&&net.up&&Date.now()-refeito>16000){refeito=Date.now();net.refaz()}
    if(d>9000)aviso.textContent=S?"A tela principal saiu do ar. Espere um instante.":"Ainda não achei a sala. Confira se ela está aberta na tela principal."},4000));bar()}
 addEventListener("pagehide",()=>{if(engine&&!engine.solo)store.set("sala",engine.save())});
+// Fechar, recarregar ou voltar sem querer no meio da partida: o navegador pergunta antes (o iPhone ignora, e aí a volta é automática)
+addEventListener("beforeunload",e=>{if(S&&role!=="home"&&["intro","play","reveal","score","roleta","podio"].includes(S.phase)){e.preventDefault();e.returnValue=""}});
 
 // ---- estado
+// O celular também lembra as perguntas que viu na partida, para não repetir quando a pessoa jogar sozinha
+function viu(s){const g=s.game&&s.game.k;if(s.phase!=="play"||!s.q||s.q.type!=="choice"||!["quiz","emoji","vf","retro"].includes(g))return;const x=s.q.emoji||s.q.text,l=(store.get("usadas-"+g)||[]).filter(y=>y!==x);l.push(x);store.set("usadas-"+g,l)}
 function onState(s){if(S&&s.sid===S.sid&&s.v<=S.v)return;if(fora){if(!s.players.some(p=>p.i===pid)){lastState=Date.now();return}fora=false}if(pedi&&s.players.some(p=>p.i===pid))pedi=false;const old=S;S=s;lastState=Date.now();if(net&&net.up)aviso.textContent="";if(role==="cel")cuidaFotos();
- const k=chave(s);const novo=k!==key;
+ const k=chave(s);const novo=k!==key;if(novo&&!engine)viu(s);
  if(novo||!old||old.paused!==s.paused||s.left==null||Math.abs(performance.now()+s.left-deadline)>1500&&engine)deadline=performance.now()+(s.left||0);frozen=s.paused?s.left:null;
  if(novo){if(s.phase==="play")mine={q:s.qid};if(s.phase==="play"&&s.q&&s.q.type==="mime"&&priv&&priv.q!==s.qid)priv=null;if(s.phase==="play"&&s.q&&s.q.de){avisa(P(s.q.de).n+" passou a vez para "+(s.q.actor===pid&&role==="cel"?"você!":P(s.q.actor).n));if(s.q.actor===pid&&navigator.vibrate)navigator.vibrate([80,60,80])}}
  if(overlay&&!s.vi&&["intro","play"].includes(s.phase)&&(["desejo","antiga"].includes(overlay)||novo&&s.phase==="intro")){overlay=false;key=""}
@@ -141,9 +146,9 @@ function foiFora(){if(fora||engine||pedi)return;fora=true;overlay=false;store.de
 function rota(o){if(Object.prototype.hasOwnProperty.call(ROTAS,o.t))ROTAS[o.t](o)}
 function onPriv(p){priv=p;mine.lock=false;if(S&&S.phase==="play"&&!overlay)patchCel()}
 function sons(old){if(S.vi)return;const s=S,main=!!engine;
- if(main){Sound.play(["lobby","intro","score","roleta"].includes(s.phase)?"festa":s.phase==="end"?"final":s.phase==="play"?s.q&&s.q.sing?null:(s.q&&["mime","draw"].includes(s.q.type)?"festa":"tensao"):null);
+ if(main){Sound.play(s.phase==="lobby"?"forro":["intro","score","roleta"].includes(s.phase)?"festa":s.phase==="end"?"final":s.phase==="play"?s.q&&s.q.sing?null:s.q&&["mime","draw"].includes(s.q.type)?"samba":s.game&&s.game.i%2?"misterio":"tensao":null);
   Fogos.rate(s.phase==="end"?1.6:s.phase==="lobby"?.45:s.phase==="score"?.5:0)}
- if(s.phase==="intro")main&&Sound.fx("intro");
+ if(s.phase==="intro"&&main){Sound.fx("carimbo");Sound.fx("intro")}
  if(s.phase==="end"&&(!old||old.phase!=="podio"||role!=="tv"&&!s.semtv))Sound.fx("vitoria");
  if(main)narra(s);
  if(s.phase==="reveal"){const g=s.res.gain[pid];if(role==="tv")Sound.fx("revela");else if(eu()&&s.q&&s.q.type!=="mime"){if(s.res.dono===pid||!(pid in s.res.gain))Sound.fx("revela");else Sound.fx(s.res.bonus&&s.res.bonus[pid]?"bonus":g>0?"certo":"errado");if(navigator.vibrate&&pid in s.res.gain)navigator.vibrate(g>0?[40,40,40]:160)}if(role==="tv"){Fogos.boom(.25);Fogos.boom(.75)}}}
@@ -362,7 +367,7 @@ function responder(v){if(mine.v!=null||S.paused||S.phase!=="play")return;if(S.q.
  // Reenvia até a tela principal confirmar que recebeu
  const qi=S.qid,et=S.q.et,t=setInterval(()=>{if(!S||S.qid!==qi||!S.q||S.q.et!==et||S.phase!=="play"||S.done.includes(pid))clearInterval(t);else send(m)},900);loops.push(t);patchCel()}
 function patchMural(){const b=app.querySelector("[data-mural]"),n=(S.mural||[]).length;se("",[n,S.semtv],b,()=>!n?null:S.semtv?h("button",{class:"chip",onclick:()=>abreMural()},arte("galeria"),` Ver o mural (${n})`):h("p",{class:"contagem"},n===1?"1 foto no mural":n+" fotos no mural"))}
-function patchCel(){const s=S,q=x=>app.querySelector(x);if(!s)return;if(["lobby","end"].includes(s.phase)){confere();patchCaps()}if(s.phase==="end"){patchMural();pintaConta()}
+function patchCel(){const s=S,q=x=>app.querySelector(x);if(!s)return;if(s.phase==="play"&&s.q&&s.q.type==="choice"&&mine.v==null&&s.done.includes(pid))mine.v=-1;if(["lobby","end"].includes(s.phase)){confere();patchCaps()}if(s.phase==="end"){patchMural();pintaConta()}
  if(s.phase==="lobby"){const pl=s.players.map(p=>[p.i,p.n,p.a,p.f,p.t,p.on,p.k]),p=eu();se("",[pl,s.mode,s.nTeams,s.desejos],q("[data-lobby]"),()=>[!engine&&h("h2",{},"Você está na sala!"),s.mode==="teams"&&p&&[h("strong",{},"Escolha seu time"),h("div",{class:"row"},s.ts.map((_,t)=>h("button",{class:"chip","aria-pressed":String(p.t===t),onclick:()=>send({t:"team",team:t})},arte(TEAMS[t].arte)," "+TEAMS[t].n)))],h("strong",{},s.players.length===1?"1 pessoa na sala":s.players.length+" pessoas na sala"),gente(!!engine),s.desejos>0&&(engine?h("button",{class:"chip",onclick:()=>capsula(volta)},arte(capAberta()?"envelope":"cadeado"),(capAberta()?" Abrir":"")+` Cápsula do tempo (${s.desejos})`):h("p",{class:"contagem"},arte("cadeado"),` ${s.desejos} ${s.desejos===1?"lembrança guardada":"lembranças guardadas"} na cápsula do tempo`))]);
   if(engine)se("",[s.mode,s.nTeams,s.len,s.games,s.roleta,s.shot,abreJogos,s.players.filter(p=>p.o).length],q("[data-cfg]"),ajustes);
   se("",[lider(),podeIr()],q("[data-ir]"),()=>lider()?h("button",{class:"btn",style:"width:100%",onclick:()=>send({t:"ctl",cmd:"start"})},"Começar"):h("p",{class:"contagem"},"A partida já vai começar. Fique de olho na tela principal."));
