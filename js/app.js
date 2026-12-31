@@ -145,8 +145,12 @@ function foiFora(){if(fora||engine||pedi)return;fora=true;overlay=false;store.de
  show(h("div",{class:"col centro meio"},h("div",{class:"emoji"},arte("celular","rec")),h("h2",{},"Você saiu da sala"),h("p",{},"A tela principal tirou este celular da sala. Se foi sem querer, é só entrar de novo.")),h("button",{class:"btn",onclick:()=>{store.set("dentro",{c:code,at:Date.now()});pedi=true;hello()}},"Entrar de novo"),h("button",{class:"btn claro",onclick:home},"Voltar ao início"))}
 function rota(o){if(Object.prototype.hasOwnProperty.call(ROTAS,o.t))ROTAS[o.t](o)}
 function onPriv(p){priv=p;mine.lock=false;if(S&&S.phase==="play"&&!overlay)patchCel()}
+// O mural tem trilha própria. Depois dele, a tela do resultado volta com as músicas da sala
+const trilha=()=>mural.el?"mural":S.phase==="lobby"||mural.fim===S.qid?"sala":"final";
+function outraMusica(){if(!Sound.music){Sound.toggleMusic();bar()}const n=Sound.proxima();if(n)avisa("Tocando agora: "+n)}
+function trocaTrilha(){if(!engine||!S||S.vi&&!mural.el||!["lobby","end"].includes(S.phase)&&S.vi!=="m")return;const l=Sound.lista;Sound.play(trilha());if(l!==Sound.lista)bar()}
 function sons(old){if(S.vi)return;const s=S,main=!!engine;
- if(main){Sound.play(s.phase==="lobby"?"forro":["intro","score","roleta"].includes(s.phase)?"festa":s.phase==="end"?"final":s.phase==="play"?s.q&&s.q.sing?null:s.q&&["mime","draw"].includes(s.q.type)?"samba":s.game&&s.game.i%2?"misterio":"tensao":null);
+ if(main){Sound.play(["lobby","end"].includes(s.phase)?trilha():["intro","score","roleta"].includes(s.phase)?"festa":s.phase==="play"?s.q&&s.q.sing?null:s.q&&["mime","draw"].includes(s.q.type)?"samba":s.game&&s.game.i%2?"misterio":"tensao":null);
   Fogos.rate(s.phase==="end"?1.6:s.phase==="lobby"?.45:s.phase==="score"?.5:0)}
  if(s.phase==="intro"&&main){Sound.fx("carimbo");Sound.fx("intro")}
  if(s.phase==="end"&&(!old||old.phase!=="podio"||role!=="tv"&&!s.semtv))Sound.fx("vitoria");
@@ -162,7 +166,7 @@ let ticSeg=0;
 // ---- barra de controles
 function bar(){const b=[],bt=(i,l,f)=>h("button",{"aria-label":l,title:l,onclick:f},i);
  if(engine&&!["home"].includes(role)){if(S&&!engine.festa&&["intro","play","reveal","score","roleta","podio"].includes(S.phase)){b.push(bt(sinal(engine.paused?"toca":"pausa"),engine.paused?"Continuar":"Pausar",()=>{engine.pause(!engine.paused);if(engine.paused)cala();bar()}));if(!engine.solo)b.push(bt(sinal("avanca"),"Avançar",()=>{if(!engine.paused)engine.next()}))}
-  b.push(bt(sinal("musica",!Sound.music),"Ligar ou desligar a música",()=>{Sound.toggleMusic();bar()}))}
+  b.push(bt(sinal("musica",!Sound.music),"Ligar ou desligar a música",()=>{Sound.toggleMusic();bar()}));if(Sound.music&&Sound.lista)b.push(bt(sinal("proxima"),"Trocar a música",outraMusica))}
  if(engine&&"speechSynthesis"in window)b.push(bt(sinal("voz",!narrador),narrador?"Desligar o narrador":"Ligar o narrador",()=>{narrador=!narrador;store.set("narrador",narrador?1:0);if(!narrador)cala();else if(!voz())avisa("Este aparelho não tem voz em português.");else fala("Narrador ligado!");bar()}));
  b.push(bt(sinal("som",!Sound.on),"Ligar ou desligar o som",()=>{Sound.toggle();bar()}));
  if(role==="tv"&&document.documentElement.requestFullscreen)b.push(bt(sinal("cheia"),"Tela cheia",()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})));
@@ -480,7 +484,7 @@ const mandaFotos=async l=>{for(const f of l.slice(0,10))try{filaMural.push({f:no
 function mandaMural(){if(enviando)return;const x=filaMural[0];if(!x)return;const vai=()=>{if(!filaMural.length||!S){clearInterval(enviando);enviando=null;return}const x=filaMural[0];if(++x.n>8){filaMural.shift();avisa("Uma foto não chegou. Tente mandar de novo.");return}send({t:"mural",f:x.f,d:x.d})};enviando=setInterval(vai,6000);avisa(filaMural.length>1?`Enviando ${filaMural.length} fotos…`:"Enviando a foto…");vai()}
 function muralOk(m){if(!filaMural[0]||filaMural[0].f!==m.f)return;filaMural.shift();clearInterval(enviando);enviando=null;if(m.cheio){filaMural=[];return avisa("O mural já tem muitas fotos suas.")}if(filaMural.length)setTimeout(mandaMural,300);else avisa("Foto no mural!")}
 ["pointerdown","keydown","pointermove"].forEach(e=>addEventListener(e,()=>{ocioso=Date.now()},{passive:true}));
-function fechaMural(){clearInterval(mural.t);if(mural.el)mural.el.remove();mural.el=null;mural.auto=false;ocioso=Date.now()}
+function fechaMural(){clearInterval(mural.t);if(mural.el)mural.el.remove();mural.el=null;mural.auto=false;ocioso=Date.now();trocaTrilha()}
 function abreMural(auto){const tela=role==="tv";if(!S||!S.mural&&!tela)return;fechaMural();mural.depois=null;mural.auto=!!auto;mural.k=-1;if(S.phase==="end")mural.fim=S.qid;let atual=null,sure=false;const foto=h("div",{class:"mfoto"}),ap=h("button",{class:"link",onclick:()=>{if(!sure){sure=true;ap.textContent="Toque de novo para apagar";return}engine.tiraMural(atual);cofre.tira(atual);prox()}},"Apagar esta foto");
  const prox=()=>{sure=false;ap.textContent="Apagar esta foto";const l=S&&S.mural||[];if(!l.length&&!tela)return fechaMural();const pr=l.filter(x=>fotos[x.f]);mural.vazio=!l.length;
   // Na tela principal, o convite abre o mural e volta a cada rodada de fotos
@@ -488,8 +492,8 @@ function abreMural(auto){const tela=role==="tv";if(!S||!S.mural&&!tela)return;fe
   if(!l.length)return;mural.convite=false;ap.hidden=false;if(!pr.length){cuidaFotos();foto.replaceChildren(h("p",{},"Buscando as fotos…"));return}mural.k=(mural.k+1)%pr.length;const x=pr[mural.k];atual=x.f;foto.replaceChildren(h("figure",{class:"polaroid",style:`--g:${[-2.5,1.5,-1,2.5][mural.k%4]}deg`},h("img",{src:fotos[x.f],alt:"Foto enviada por "+x.n}),h("figcaption",{},x.n)))};
  const convite=()=>h("div",{class:"papel convite tela"},h("div",{class:"emoji"},arte("camera")),h("h2",{},CONVITE[0]),h("p",{},CONVITE[1]),h("p",{},CONVITE[2]),h("ol",{},["Leia o QR Code com a câmera do celular","Toque em “Tirar foto” ou “Da galeria”","Pronto! Ela aparece aqui com o seu nome"].map(x=>h("li",{},x))));
  mural.convite=!!(S.vi&&S.mural);mural.prox=()=>{prox();gira()};const gira=()=>{clearInterval(mural.t);mural.t=setInterval(()=>{if(!mural.convite||Date.now()-mural.em>11000)prox()},6500)};
- mural.el=h("div",{id:"mural"},foto,h("div",{class:"mlado col"},h("h2",{},"Mural da festa"),role==="tv"&&h("div",{class:"qr"},qr(code),h("div",{class:"codigo"},code)),role==="tv"&&h("p",{},"Leia o QR Code e mande a sua foto pelo celular."),h("div",{class:"row"},h("button",{class:"btn",onclick:()=>{const f=mural.depois;mural.depois=null;fechaMural();if(f)f()}},S.vi?"Continuar":S.phase==="lobby"?"Voltar à sala":"Voltar"),h("button",{class:"btn claro",onclick:()=>{prox();gira()}},"Próxima"),engine&&ap)));
- document.body.append(mural.el);prox();gira()}
+ mural.el=h("div",{id:"mural"},foto,h("div",{class:"mlado col"},h("h2",{},"Mural da festa"),role==="tv"&&h("div",{class:"qr"},qr(code),h("div",{class:"codigo"},code)),role==="tv"&&h("p",{},"Leia o QR Code e mande a sua foto pelo celular."),h("div",{class:"row"},h("button",{class:"btn",onclick:()=>{const f=mural.depois;mural.depois=null;fechaMural();if(f)f()}},S.vi?"Continuar":S.phase==="lobby"?"Voltar à sala":"Voltar"),h("button",{class:"btn claro",onclick:()=>{prox();gira()}},"Próxima"),engine&&ap,engine&&h("button",{class:"link",onclick:outraMusica},"Trocar a música"))));
+ document.body.append(mural.el);prox();gira();trocaTrilha()}
 // O mural espera a virada: do último minuto do ano até a festa da meia-noite sair da tela
 const pertoVirada=()=>{const d=ZERO-agora();return!!fv.modo||d>0&&d<TRAVA*1000||!!(engine&&engine.festa)||!!(S&&S.vi)};
 // Contagem para o mural, na última tela da partida
@@ -591,7 +595,7 @@ function tique(){relo.hidden=role!=="tv"||!ate();if(!relo.hidden){relo.textConte
  if(m!==ant){virada.hidden=!m;virada.className=m?"v-"+m:"";document.documentElement.classList.toggle("virando",!!m);fv.k="";fv.r=null;
   if(m==="conta"){Fogos.rate(0);cala();if(main){Sound.play("tensao");if(r>12)fala(r>55&&r<=60?`Falta um minuto para ${ANO}!`:`Faltam ${r} segundos!`)}}
   else if(m==="fim"){Fogos.rate(3);Fogos.confete();if(main)Sound.play("final");["prato","fogos"].forEach(Sound.fx);if(navigator.vibrate)navigator.vibrate([200,80,200,80,400]);fala(`Feliz ${ANO}!`)}
-  else{Fogos.rate(m||role==="home"?.5:0);if(main)Sound.play(engine.festa==="v"?"festa":null);if(main&&S)bar();mostraReac()}}
+  else{Fogos.rate(m||role==="home"?.5:0);if(main&&engine.festa)Sound.play(engine.festa==="v"?"festa":null);if(main&&S)bar();mostraReac()}}
  if(!m)return;
  const k=JSON.stringify([m,role,!!(S&&eu()),partida(),S&&S.vi,Date.now()-lastState<15000,m==="fim"&&main&&r<=-8,fv.sair,m==="v"&&[fv.quer>0,S.vp,S.players.map(p=>[p.i,p.on,p.n])]]);if(k!==fv.k){fv.k=k;telaVirada(m,r);fv.r=null}
  if(m==="conta"&&r!==fv.r){fv.r=r;virada.className="v-conta"+(r<=10?" dez"+r%4:"");const n=h("div",{class:"num"+(r<=10?" dez":""),"data-vnum":1},r);virada.querySelector("[data-vnum]").replaceWith(n);virada.querySelector("[data-vfrase]").textContent=r<=10?"Todo mundo junto!":FRASES[Math.floor((TRAVA-r)/10)%FRASES.length];
